@@ -2,6 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<title>Rekap Konten Kartun</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
@@ -46,6 +50,9 @@
   nav .ujung { margin-top:auto; }
   main { padding:28px 30px 60px; max-width:1240px; width:100%; }
   .atas { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+  #ulangLapor summary { cursor:pointer; font-weight:700; color:var(--biru-tua); padding:10px 0; }
+  label.centang { display:flex; align-items:center; gap:10px; padding:7px 0; font-weight:400; }
+  label.centang input { width:18px; height:18px; flex:none; margin:0; }
   .aksi { display:flex; gap:8px; flex-wrap:wrap; }
   .kotak { background:var(--kartu); border:1px solid var(--garis); border-radius:16px; padding:20px; min-width:0; }
   .kotak > h2 { margin-bottom:4px; } .kotak > .redup { margin-bottom:16px; }
@@ -161,9 +168,9 @@
 <form class="masuk kotak" id="masuk" hidden>
   <div class="muka"></div>
   <h1>Rekap Konten Kartun</h1>
-  <p class="redup">Tempel kunci dari Google Sheets: menu Konten Kartun &gt; 2. Tampilkan kunci.</p>
+  <p class="redup">Tempel Kode Masuk Anda. Cukup sekali di setiap perangkat.</p>
   <div class="pesan salah" id="pesanMasuk" role="alert" hidden></div>
-  <label>Kunci <input id="kunci" type="password" autocomplete="off" required></label>
+  <label>Kode Masuk <input id="kunci" type="password" autocomplete="off" required></label>
   <button class="utama" id="tblMasuk">Buka dashboard</button>
 </form>
 
@@ -333,17 +340,18 @@
   <form method="dialog">
     <h2 id="jdLapor">Laporan sebelum render</h2>
     <div id="isiLapor"></div>
+    <div id="ulangLapor"></div>
     <p class="redup" id="ketLapor"></p>
     <div class="bawah"><div class="kanan"><button type="button" id="tutupLapor">Tutup</button><button type="button" class="utama" id="mulaiRender">Mulai render</button></div></div>
   </form>
 </dialog>
 
 <script>
-/* Dashboard langsung terbuka memakai kunci ini. Kosongkan ('') supaya kunci diminta lagi. */
-var KUNCI_OTOMATIS = '6ed012caac294f3e9e7d';
-var URL_APP = 'https://script.google.com/macros/s/AKfycby0rNeyhkm6TSHy_p2mhT_FuCtcyEz8ifx-z98T6j9QDDTHVY0JD-efWo1o-ZMNhD5uEg/exec';
+/* Versi GitHub. Halaman ini publik, jadi alamat dan kunci TIDAK ditulis di sini.
+   Keduanya dimasukkan sekali lewat Kode Masuk, lalu diingat di perangkat masing-masing. */
+var URL_APP = '', KODE_OTOMATIS = '';
 
-var SIMPAN = 'kunci_konten_kartun', HARI = 864e5;
+var SIMPAN = 'kode_masuk_konten_kartun', HARI = 864e5;
 var kunci = '', S = null, idEdit = '', yakin = false, geser = 0, siapImpor = [], pernah = false;
 var JUDUL = { dashboard: 'Dashboard', konten: 'Konten', kalender: 'Kalender', template: 'Template skrip', impor: 'Impor', setelan: 'Pengaturan' };
 
@@ -376,11 +384,28 @@ function ingat(v) {
   } catch (e) { /* penyimpanan browser dimatikan */ }
   return '';
 }
+function pakaiKode(kode) {               // Kode Masuk = alamat Web App + '#' + kunci
+  var m = /^\s*(https:\/\/script\.google\.com\/(?:a\/[^\/\s]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec)#([A-Za-z0-9_-]+)\s*$/.exec(kode || '');
+  URL_APP = m ? m[1] : '';
+  kunci = m ? m[2] : '';
+  return !!m;
+}
 function panggil(fungsi, args, sukses, gagal) {
-  var r = google.script.run.withSuccessHandler(sukses).withFailureHandler(function (e) {
-    gagal(String((e && e.message) || e).replace(/^(Error|Exception):\s*/, ''));
-  });
-  r[fungsi].apply(r, [kunci].concat(args));
+  var batas = new AbortController(), t = setTimeout(function () { batas.abort(); }, 60000);
+  fetch(URL_APP, { method: 'POST', redirect: 'follow', credentials: 'omit', signal: batas.signal,
+                   body: JSON.stringify({ api: 'dashboard', fungsi: fungsi, args: args, kunci: kunci }) })
+    .then(function (x) { return x.text(); })
+    .then(function (teks) {
+      var h;
+      try { h = JSON.parse(teks); } catch (e) { throw new Error('Jawaban Google tidak terbaca. Pastikan Web App di-deploy dengan akses Anyone.'); }
+      if (!h.ok) throw new Error(/api tidak dikenal/.test(h.error) ? 'Code.gs di Google masih versi lama. Tempel yang baru, lalu Deploy dengan New version.' : h.error);
+      return h.hasil;
+    })
+    .catch(function (e) {
+      return { galat: e.name === 'AbortError' ? 'Google terlalu lama menjawab. Muat ulang data sebelum mencoba lagi.'
+        : e.name === 'TypeError' ? 'Tidak bisa terhubung ke Google. Periksa internet Anda, dan pastikan Web App di-deploy dengan akses Anyone.' : e.message };
+    })
+    .then(function (h) { clearTimeout(t); if (h.galat) gagal(h.galat); else sukses(h); });
 }
 function pesan(id, teks, salah) {
   var p = el(id);
@@ -595,6 +620,11 @@ function tabel() {
     v.dataset.l = 'Views'; f.dataset.l = 'Pengikut baru';
     var b = tombol('Ubah', '', function () { bukaForm(r); });
     b.setAttribute('aria-label', 'Ubah ' + r.judul);
+    if (bisaUlang(r)) {
+      var ru = tombol('Render ulang', '', function () { ulang([r.id], ru); });
+      ru.setAttribute('aria-label', 'Render ulang ' + r.judul);
+      u.append(ru, ' ');
+    }
     u.append(b);
     tr.append(j, buat('td', cantik(r.jadwal)), s, buat('td', r.platform), v, f, u);
     isi.append(tr);
@@ -696,7 +726,7 @@ function bacaImpor() {
       siapImpor = h.map(function (x, i) {
         if (!x || !String(x.judul || '').trim() || !String(x.skrip || '').trim()) throw new Error('Konten ke-' + (i + 1) + ' belum punya judul atau skrip.');
         var j = mulai && tambahHari(mulai, i * jarak);
-        return { id: x.id || '', judul: x.judul, skrip: x.skrip, caption: x.caption || '', hashtag: Array.isArray(x.hashtag) ? x.hashtag.join(' ') : x.hashtag || '',
+        return { id: x.id || '', perbarui: x.perbarui === true, judul: x.judul, skrip: x.skrip, caption: x.caption || '', hashtag: Array.isArray(x.hashtag) ? x.hashtag.join(' ') : x.hashtag || '',
                  catatan: x.catatan || '', status: el('iStatus').value, platform: el('iPlatform').value,
                  jadwal: j ? kode(j) + 'T' + dua(j.getHours()) + ':' + dua(j.getMinutes()) : '' };
       });
@@ -706,7 +736,7 @@ function bacaImpor() {
     }
     siapImpor.forEach(function (x) {
       var li = buat('li'), d = buat('div');
-      d.append(buat('b', x.judul), buat('small', cantik(x.jadwal)));
+      d.append(buat('b', x.judul), buat('small', x.perbarui && S.data.some(function (r) { return r.id === x.id; }) ? 'Memperbarui ' + x.id + ', jadwal lama tetap' : cantik(x.jadwal)));
       li.append(d);
       el('iDaftar').append(li);
     });
@@ -720,7 +750,7 @@ function setelan() {
   var f = el('fSetelan').elements, a = el('alamat');
   ['nama', 'target', 'jam', 'platform', 'karakter'].forEach(function (k) { f[k].value = S.setelan[k]; });
   a.textContent = '';
-  var url = S.url || URL_APP;
+  var url = URL_APP;
   if (!/\/exec$/.test(url)) { a.append(buat('p', 'Alamat belum terbaca. Salin URL berakhiran /exec dari Deploy > Manage deployments, lalu tambahkan ?api=antrean&kunci=KUNCI.')); return; }
   [['Ambil antrean', '?api=antrean'], ['Tandai selesai', '?api=selesai&id=ID_KONTEN'], ['Tandai gagal', '?api=gagal&id=ID_KONTEN&catatan=PESAN']].forEach(function (x) {
     var d = buat('div', null, 'alamat'), l = buat('label', x[0]), i = buat('input');
@@ -764,13 +794,13 @@ function bacaSkrip(teks) {
     });
     if (/[A-Za-z0-9]/.test(isi)) {
       if (MUSIK.indexOf(musik) < 0) h.awas.push('Musik "' + musik + '" bukan bawaan. Pastikan filenya ada di folder musik_bgm.');
-      h.adegan.push({ musik: musik, isi: isi.replace(/\s+/g, ' ').trim() });
+      h.adegan.push({ gambar: tag(b, 'gambar'), musik: musik, isi: isi.replace(/\s+/g, ' ').trim() });
     }
   });
   h.suaraTokoh = pilihan;
   Object.keys(pilihan).forEach(function (k) { if (!SUARA[pilihan[k]]) h.masalah.push('Suara "' + pilihan[k] + '" untuk ' + k + ' tidak dikenal.'); });
   h.kata = h.adegan.reduce(function (a, x) { return a + x.isi.split(' ').length; }, 0);
-  h.detik = Math.round(h.kata / (h.pencerita === 'nenek seram' ? 1.65 : /^(nenek|kakek)$/.test(h.pencerita) ? 1.9 : 2.2));
+  h.detik = Math.round(h.kata / (h.pencerita === 'nenek seram' ? 1.55 : /^(nenek|kakek)$/.test(h.pencerita) ? 1.9 : 2.2));
   if (!h.adegan.length) h.masalah.push('Skrip belum berisi kalimat.');
   else if (h.adegan.length === 1) h.awas.push('Belum ada [Adegan 1], [Adegan 2], dan seterusnya. Gambar akan dibagi rata.');
   if (h.detik > 170) h.awas.push('Durasinya bisa lebih dari 3 menit.');
@@ -783,9 +813,11 @@ function barisLapor(h, id) {
   b.push(['Pencerita: ' + (SUARA[h.pencerita] || h.pencerita) + ', logat ' + h.logat + '.', '']);
   if (h.tokoh.length) b.push(['Tokoh dengan suara sendiri: ' + h.tokoh.map(function (t) { return t + ' (' + (h.suaraTokoh[t] || 'otomatis') + ')'; }).join(', ') + '.', '']);
   if (h.adegan.length) {
+    var milik = h.adegan.filter(function (a) { return !a.gambar; });
     b.push(['Alur suasana: ' + h.adegan.map(function (a) { return a.musik; }).join(' > ') + '.', '']);
-    b.push(['Perkiraan ' + h.detik + ' detik, ' + h.kata + ' kata, ' + h.adegan.length + ' adegan.', '']);
-    b.push(['Gambar yang harus ada di folder assets_mentah: ' + namaGambar(id || 'ID', h.adegan.length) + '.', '']);
+    b.push(['Perkiraan ' + h.detik + ' detik, ' + h.kata + ' kata, ' + milik.length + ' adegan.', '']);
+    b.push(['Gambar yang harus ada di folder assets_mentah: ' + namaGambar(id || 'ID', milik.length) + '.', '']);
+    h.adegan.forEach(function (a) { if (a.gambar) b.push(['Pembuka menyambung episode lalu, memakai gambar ' + a.gambar + '.', '']); });
   }
   return b;
 }
@@ -810,13 +842,14 @@ function suasana() {
     };
     b.append(buat('b', 'Suara ' + nama), s); t.append(b);
   });
+  var urut = 0;
   h.adegan.forEach(function (x, i) {
-    var s = buat('select'), b = buat('div', null, 'baris'), d = buat('div');
-    s.setAttribute('aria-label', 'Musik adegan ' + (i + 1));
+    var nama = x.gambar ? 'Pembuka' : 'Adegan ' + (++urut), s = buat('select'), b = buat('div', null, 'baris'), d = buat('div');
+    s.setAttribute('aria-label', 'Musik ' + nama);
     MUSIK.forEach(function (k) { s.add(new Option('Musik ' + k, k)); });
     pilihNilai(s, x.musik);
     s.onchange = function () { gantiMusik(i, s.value); };
-    d.append(buat('b', 'Adegan ' + (i + 1)), buat('small', x.isi.length > 90 ? x.isi.slice(0, 90) + '...' : x.isi));
+    d.append(buat('b', nama), buat('small', x.isi.length > 90 ? x.isi.slice(0, 90) + '...' : x.isi));
     b.append(d, s); a.append(b);
   });
   if (teks.trim()) tulisLapor(el('vLapor'), h, idEdit); else el('vLapor').textContent = '';
@@ -849,10 +882,37 @@ function isiPilihanSuara() {
   el('vPencerita').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Pencerita', this.value)); };
   el('vLogat').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Logat', this.value)); };
 }
+function bisaUlang(r) { return (r.status === 'Selesai' || r.status === 'Gagal') && r.catatan !== 'CONTOH' && r.skrip; }
+function ulang(ids, b) {                 // status kembali ke Antre, lalu laporan dibuka untuk memulai render
+  b.disabled = true;
+  pesan('pesan', '');
+  panggil('renderUlang', [ids], function (h) { terima(h); if (el('lapor').open) el('lapor').close(); laporSebelumRender(); },
+    function (e) { b.disabled = false; if (el('lapor').open) el('ketLapor').textContent = e; else pesan('pesan', e, true); });
+}
+function daftarUlang() {
+  var d = S.data.filter(bisaUlang), k = el('ulangLapor');
+  k.textContent = '';
+  if (!d.length) return;
+  var kotak = buat('details'), b = tombol('Masukkan ke antrean', '', function () {
+    ulang(Array.prototype.map.call(k.querySelectorAll('input:checked'), function (x) { return x.value; }), b);
+  });
+  kotak.append(buat('summary', 'Render ulang video yang sudah jadi (' + d.length + ')'));
+  d.forEach(function (r) {
+    var l = buat('label', null, 'centang'), i = buat('input');
+    i.type = 'checkbox'; i.value = r.id;
+    i.onchange = function () { b.disabled = !k.querySelector('input:checked'); };
+    l.append(i, buat('span', r.judul + ' (' + r.id + ')'));
+    kotak.append(l);
+  });
+  b.disabled = true;
+  kotak.append(b);
+  k.append(kotak);
+}
 function laporSebelumRender() {
+  daftarUlang();
   var antre = S.data.filter(function (r) { return r.status === 'Antre' && r.catatan !== 'CONTOH'; }), k = el('isiLapor'), salah = 0;
   k.textContent = '';
-  if (!antre.length) k.append(buat('p', 'Belum ada konten berstatus Antre. Ubah statusnya dulu di menu Konten.', 'kosong'));
+  if (!antre.length) k.append(buat('p', 'Belum ada konten berstatus Antre. Ubah statusnya di menu Konten, atau pilih video untuk dirender ulang di bawah.', 'kosong'));
   antre.forEach(function (r) {
     var b = buat('div', null, 'kartuLapor'), u = buat('ul', null, 'laporan'), h = bacaSkrip(r.skrip);
     if (h.masalah.length) salah++;
@@ -903,13 +963,14 @@ function kirim(fungsi, args, teks) {
 /* ---------- tombol ---------- */
 el('masuk').onsubmit = function (ev) {
   ev.preventDefault();
-  kunci = el('kunci').value.trim();
+  var kodeMasuk = el('kunci').value.trim();
+  if (!pakaiKode(kodeMasuk)) { layarMasuk('Kode Masuk belum lengkap. Salin seluruhnya, dari https sampai huruf terakhir.'); return; }
   el('tblMasuk').disabled = true;
   el('tblMasuk').textContent = 'Memeriksa...';
-  panggil('ambilData', [], function (h) { ingat(kunci); terima(h); }, layarMasuk);
+  panggil('ambilData', [], function (h) { ingat(kodeMasuk); el('kunci').value = ''; terima(h); }, layarMasuk);
 };
 document.querySelectorAll('[data-buka]').forEach(function (b) { b.onclick = function () { buka(b.dataset.buka); }; });
-el('keluar').onclick = function () { ingat(''); kunci = ''; pernah = false; el('kunci').value = ''; layarMasuk(''); };
+el('keluar').onclick = function () { ingat(''); kunci = URL_APP = ''; pernah = false; el('kunci').value = ''; layarMasuk(''); };
 el('muat').onclick = function () {
   var b = this;
   b.disabled = true;
@@ -969,9 +1030,8 @@ window.addEventListener('resize', function () {
   tunda = setTimeout(function () { if (S && !document.querySelector('[data-hal=dashboard]').hidden) dashboard(); }, 150);
 });
 
-el('keluar').hidden = !!KUNCI_OTOMATIS;
-kunci = KUNCI_OTOMATIS || ingat();
-if (kunci) panggil('ambilData', [], terima, layarMasuk);
+el('keluar').hidden = !!KODE_OTOMATIS;
+if (pakaiKode(KODE_OTOMATIS || ingat())) panggil('ambilData', [], terima, layarMasuk);
 else layarMasuk('');
 </script>
 </body>
