@@ -701,7 +701,10 @@ function prompt() {
     'Aturan:\n- Hook harus menarik dalam 3 detik pertama.\n- Pakai kalimat pendek yang enak diucapkan.\n' +
     '- Semua tokoh harus orisinal. Jangan memakai tokoh kartun yang sudah terkenal.\n- Kalau ada fakta, pastikan benar.\n' +
     '- Tulis "skrip" seperti pencerita sungguhan yang sedang bercerita ke teman dekat: bahasa lisan, kalimatnya menyambung (nah, terus, eh, kan, dong), ada rasa penasaran. Jangan kaku dan jangan patah-patah.\n' +
-    '- Ucapan tokoh masuk ke dalam cerita, misalnya: Kata Etek Ros, "Buka pintunya!" Kalau satu tokoh perlu suara sendiri, tulis ucapannya di baris tersendiri dengan label, misalnya ETEK ROS: Buka pintunya! Paling banyak 2 tokoh.\n' +
+    '- Ucapan tokoh masuk ke dalam cerita, misalnya: Kata Etek Ros, "Buka pintunya!" Kalau satu tokoh perlu suara sendiri, tulis ucapannya di baris tersendiri dengan label, misalnya ETEK ROS: Buka pintunya! Paling banyak 4 tokoh. Buat percakapannya hidup: pendek, saling menyahut, dan membuat tegang.\n' +
+    '- Tentukan suara setiap tokoh di awal skrip, misalnya [Tokoh: IBU = ibu cemas]. Pilihan suara: ' + Object.keys(SUARA).join(', ') + '.\n' +
+    '- Di bawah [Musik: ...], tulis [Efek: ...] untuk suara lingkungan adegan itu, paling banyak 2. Pilihan: ' + BUNYI.filter(function (x) { return x !== 'kejut'; }).join(', ') + '.\n' +
+    '- Bunyi yang harus terdengar tepat di satu kata ditulis di tengah kalimat dengan kurung kurawal, misalnya: Lalu {ketukan} ada yang mengetuk. Untuk cerita horor, tulis {kejut} tepat sebelum kata yang mengagetkan, paling banyak 2 kali per skrip.\n' +
     '- Awali "skrip" dengan tiga baris ini: [Cerita: ' + el('pJenis').value + '], [Pencerita: ' + el('pPencerita').value + '], [Logat: ' + el('pLogat').value + '].\n' +
     '- Penceritanya: ' + SUARA[el('pPencerita').value] + '. Pilih kata, sapaan, dan irama kalimat yang pas untuk pencerita itu.' + (/^nenek/.test(el('pPencerita').value) ? ' Ia menyebut dirinya Nenek dan memanggil penonton Cu.' : '') + '\n' +
     '- Suasana harus terasa: gambarkan bunyi, cahaya, dan perasaan di tempat kejadian, lalu bangun menuju puncak cerita.\n' +
@@ -763,8 +766,9 @@ function setelan() {
 }
 
 /* ---------- suara, suasana, dan laporan ---------- */
-var SUARA = {"nenek": "nenek kampung yang hangat dan jenaka", "nenek seram": "nenek tua bersuara rendah dan menyeramkan", "kakek": "kakek bijak bersuara berat", "kakak": "pencerita wanita muda yang ekspresif", "abang": "pemuda santai yang bercerita di tongkrongan", "bapak": "pencerita pria dewasa bersuara dalam", "ibu": "ibu yang tegas dan ekspresif", "gadis": "remaja putri yang ceria", "anak": "anak kecil yang polos", "hantu": "suara hantu yang berbisik dari jauh"};
+var SUARA = {"nenek": "nenek kampung yang hangat dan jenaka", "nenek seram": "nenek tua bersuara rendah dan menyeramkan", "kakek": "kakek bijak bersuara berat", "kakak": "pencerita wanita muda yang ekspresif", "abang": "pemuda santai yang bercerita di tongkrongan", "bapak": "pencerita pria dewasa bersuara dalam", "ibu": "ibu yang tegas dan ekspresif", "gadis": "remaja putri yang ceria", "anak": "anak kecil yang polos", "hantu": "suara hantu yang berbisik dari jauh", "nenek bisik": "nenek bercerita ke cucunya, lalu berbisik", "pria gelap": "pencerita pria bersuara berat dan gelap", "dokumenter": "pria dewasa bergaya dokumenter investigasi", "ekspresif": "pencerita muda yang ekspresif seperti teman dekat", "tetua bijak": "tetua yang berwibawa dan mistis", "dramatis": "pencerita dramatis penuh ketegangan", "anak seram": "anak kecil polos yang justru menyeramkan", "dukun": "dukun tua bersuara parau", "korban": "korban yang panik dan terengah-engah", "trailer": "suara trailer film bioskop", "kuncen": "penjaga makam yang menyimpan rahasia", "psikopat": "orang yang tenang, sopan, dan dingin", "penyiar malam": "penyiar radio tengah malam", "arwah wanita": "arwah perempuan yang sendu", "forensik": "peneliti yang dingin dan datar", "bisikan gaib": "bisikan makhluk gaib yang berlapis", "pendaki": "pendaki yang kelelahan dan tersesat", "sinden": "sinden yang halus dan mistis", "sopir malam": "sopir lintas malam", "berita lama": "pembaca berita arsip lama", "ustadz": "ustadz yang teduh dan tegas", "anak kos": "anak kos yang penakut", "tuan tanah": "pemilik rumah tua yang angkuh", "ibu cemas": "ibu yang cemas dan melindungi", "pendosa": "orang yang mengakui dosanya", "detektif": "pencerita misteri yang analitis", "satpam": "satpam gedung tua", "perawat malam": "perawat sif malam", "operator": "operator telepon tanpa emosi", "warga desa": "warga desa yang jujur dan ketakutan", "buku harian": "pembaca buku harian kuno", "nelayan": "nelayan malam", "kesurupan": "orang yang kesurupan", "pemberani": "anak muda sok berani yang lalu ketakutan", "kolektor": "kolektor benda pusaka", "suara kepala": "bisikan di dalam kepala"};
 var MUSIK = ["kampung", "lucu", "gembira", "seru", "tegang", "misteri", "horor", "sedih", "haru", "tanpa"];
+var BUNYI = ["angin", "api", "bisikan", "burung hantu", "cakar", "dentuman", "gasing", "gemuruh", "gerimis", "hujan", "hutan", "jam", "jangkrik", "jantung", "kejut", "ketukan", "langkah", "lolongan", "lonceng", "napas", "ombak", "papan", "petir", "pintu", "sapu lidi", "seret", "statis", "tetes"];
 var JENIS = {"horor": ["nenek seram", "horor"], "misteri": ["kakek", "misteri"], "komedi": ["kakak", "lucu"], "gembira": ["kakak", "gembira"], "sedih": ["nenek", "sedih"], "haru": ["nenek", "haru"], "petualangan": ["abang", "seru"], "dongeng": ["nenek", "kampung"]};
 var LOGAT = ['Minang', 'Melayu Riau', 'Jawa', 'Sunda', 'Betawi', 'Batak', 'Aceh', 'Palembang', 'Banjar', 'Bugis', 'Bali', 'Madura', 'Papua', 'netral'];
 function tag(teks, nama) { var m = new RegExp('\\[\\s*' + nama + '\\s*:\\s*([^\\]]+)\\]', 'i').exec(teks); return m ? m[1].trim() : ''; }
@@ -778,7 +782,7 @@ function bacaSkrip(teks) {
   h.pencerita = (tag(teks, 'pencerita') || bawaan[0]).toLowerCase();
   h.logat = tag(teks, 'logat') || 'Minang';
   if (jenis && !JENIS[jenis]) h.masalah.push('Jenis cerita "' + jenis + '" tidak dikenal.');
-  if (!SUARA[h.pencerita]) h.masalah.push('Pencerita "' + h.pencerita + '" tidak dikenal.');
+  if (!SUARA[h.pencerita]) h.awas.push('Pencerita "' + h.pencerita + '" belum ada di daftar dashboard. Pastikan ejaannya benar.');
   if ((teks.match(/\[/g) || []).length !== (teks.match(/\]/g) || []).length) h.masalah.push('Ada tanda [ atau ] yang belum berpasangan.');
   var musik = bawaan[1], pilihan = {};
   (teks.match(/\[\s*tokoh\s*:[^\]]+\]/gi) || []).forEach(function (t) {
@@ -786,7 +790,7 @@ function bacaSkrip(teks) {
     if (m) pilihan[m[1].trim().toUpperCase()] = m[2].trim().toLowerCase();
   });
   teks.split(/(?=\[\s*adegan)/i).forEach(function (b) {
-    var m = tag(b, 'musik').toLowerCase(), isi = b.replace(/\[[^\]]*\]/g, ' ').replace(/<[^>]*>/g, ' ');
+    var m = tag(b, 'musik').toLowerCase(), isi = b.replace(/\[[^\]]*\]/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\{[^}]*\}/g, ' ');
     if (m) musik = m;
     isi.split('\n').forEach(function (x) {
       var t = /^\s*([A-Z][A-Z .']{1,29}?)\s*(\([^)]*\))?\s*:/.exec(x);
@@ -798,13 +802,17 @@ function bacaSkrip(teks) {
     }
   });
   h.suaraTokoh = pilihan;
-  Object.keys(pilihan).forEach(function (k) { if (!SUARA[pilihan[k]]) h.masalah.push('Suara "' + pilihan[k] + '" untuk ' + k + ' tidak dikenal.'); });
+  h.bunyi = (teks.match(/\{[^}]*\}/g) || []).map(function (x) { return x.slice(1, -1).split(':')[0].trim().toLowerCase(); });
+  h.efek = [];
+  (teks.match(/\[\s*efek\s*:[^\]]+\]/gi) || []).forEach(function (x) { x.replace(/^.*?:|\]$/g, '').split(',').forEach(function (y) { y = y.trim().toLowerCase(); if (y && h.efek.indexOf(y) < 0) h.efek.push(y); }); });
+  h.efek.concat(h.bunyi).forEach(function (x) { if (x !== 'jeda' && BUNYI.indexOf(x) < 0) h.awas.push('Bunyi "' + x + '" bukan bawaan. Pastikan filenya ada di folder efek_suara.'); });
+  Object.keys(pilihan).forEach(function (k) { if (!SUARA[pilihan[k]]) h.awas.push('Suara "' + pilihan[k] + '" untuk ' + k + ' belum ada di daftar dashboard. Pastikan ejaannya benar.'); });
   h.kata = h.adegan.reduce(function (a, x) { return a + x.isi.split(' ').length; }, 0);
-  h.detik = Math.round(h.kata / (h.pencerita === 'nenek seram' ? 1.55 : /^(nenek|kakek)$/.test(h.pencerita) ? 1.9 : 2.2));
+  h.detik = Math.round(h.kata / (h.pencerita === 'nenek seram' || h.pencerita === 'nenek bisik' ? 1.55 : /^(nenek|kakek)$/.test(h.pencerita) ? 1.9 : 2.2) + h.bunyi.length * 1.5);
   if (!h.adegan.length) h.masalah.push('Skrip belum berisi kalimat.');
   else if (h.adegan.length === 1) h.awas.push('Belum ada [Adegan 1], [Adegan 2], dan seterusnya. Gambar akan dibagi rata.');
-  if (h.detik > 170) h.awas.push('Durasinya bisa lebih dari 3 menit.');
-  if (h.tokoh.length > 3) h.awas.push('Ada ' + h.tokoh.length + ' suara tokoh. Kuota suara gratis lebih cepat habis.');
+  if (h.detik > 180) h.awas.push('Durasinya bisa lebih dari 3 menit.');
+  if (h.tokoh.length > 4) h.awas.push('Ada ' + h.tokoh.length + ' suara tokoh. Kuota suara gratis lebih cepat habis.');
   return h;
 }
 function namaGambar(id, n) { return n > 1 ? id + '_1.jpg sampai ' + id + '_' + n + '.jpg' : id + '_1.jpg'; }
@@ -817,6 +825,9 @@ function barisLapor(h, id) {
     b.push(['Alur suasana: ' + h.adegan.map(function (a) { return a.musik; }).join(' > ') + '.', '']);
     b.push(['Perkiraan ' + h.detik + ' detik, ' + h.kata + ' kata, ' + milik.length + ' adegan.', '']);
     b.push(['Gambar yang harus ada di folder assets_mentah: ' + namaGambar(id || 'ID', milik.length) + '.', '']);
+    var kejut = h.bunyi.filter(function (x) { return x === 'kejut'; }).length;
+    if (h.efek.length) b.push(['Suara lingkungan: ' + h.efek.join(', ') + '.', '']);
+    if (kejut) b.push(['Jump scare: ' + kejut + ' kali.', '']);
     h.adegan.forEach(function (a) { if (a.gambar) b.push(['Pembuka menyambung episode lalu, memakai gambar ' + a.gambar + '.', '']); });
   }
   return b;
