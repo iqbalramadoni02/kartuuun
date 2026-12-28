@@ -207,6 +207,20 @@
   dialog::backdrop { background:rgba(20,29,49,.55); }
   dialog form { padding:24px; } dialog h2 { margin-bottom:16px; }
 
+  .galeri { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px; }
+  .kartuVideo { background:var(--kartu); border:1px solid var(--garis); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .kartuVideo > button { border:0; border-radius:0; padding:0; box-shadow:none; background:var(--meja); aspect-ratio:9/13; position:relative; overflow:hidden; display:block; width:100%; }
+  .kartuVideo img { width:100%; height:100%; object-fit:cover; display:block; } .kartuVideo > button::after { content:""; position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px; border-radius:50%; background:var(--kuning) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500v11l9-5.500z' fill='%231e2a44'/%3E%3C/svg%3E") center/26px no-repeat; }
+  .kartuVideo > div { padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1; } .kartuVideo b { overflow-wrap:anywhere; line-height:1.3; } .kartuVideo .redup { font-size:14px; }
+  #tontonDlg { width:min(1080px,calc(100vw - 24px)); } .kepalaTonton { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:14px; } .kepalaTonton h2 { margin-bottom:2px; overflow-wrap:anywhere; }
+  .ruangTonton { display:grid; grid-template-columns:minmax(220px,340px) minmax(0,1fr); gap:24px; align-items:start; } .ruangTonton.datar { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+  .layar { position:sticky; top:0; } .bingkai { background:#0d1322; border-radius:12px; overflow:hidden; position:relative; aspect-ratio:9/16; max-height:66vh; margin:0 auto; } .datar .bingkai { aspect-ratio:16/9; }
+  .bingkai video { width:100%; height:100%; display:block; object-fit:contain; } .bingkai p { position:absolute; inset:auto 0 0 0; padding:14px; text-align:center; color:#fff; background:rgba(13,19,34,.82); } .bingkai p:empty { display:none; }
+  .layar .aksi { margin-top:12px; justify-content:center; } .revisi h3 { margin-bottom:10px; }
+  .adeganR { border-top:1px solid var(--garis); padding:14px 0; } #rAdegan { margin-top:18px; } .adeganR.kini { box-shadow:inset 4px 0 0 var(--kuning); padding-left:14px; }
+  .adeganR .kepalaA { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; } .adeganR .kepalaA b { margin-right:auto; } .adeganR select { width:auto; min-height:34px; padding:4px 8px; } .adeganR button { min-height:34px; padding:4px 11px; }
+  #tontonDlg .kakiTonton { position:sticky; bottom:0; background:#fff; margin:0 -24px -24px; padding:12px 24px 18px; border-top:1px solid var(--garis); } #tontonDlg .kakiTonton .bawah { margin-top:10px; }
+  .tautanDrive { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; margin-left:14px; } .tautanDrive a, .aksi a { color:var(--biru-tua); font-weight:600; }
   @media (max-width:900px) {
     #aplikasi { display:block; height:auto; min-height:100vh; margin:0; border:0; border-radius:0; box-shadow:none; overflow:visible; -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--latar); }
     nav { position:fixed; inset:auto 0 0 0; flex-direction:row; gap:2px; padding:5px 6px calc(5px + env(safe-area-inset-bottom)); border-right:0; border-top:1px solid var(--garis); background:rgba(250,251,253,.95); z-index:40; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
@@ -216,6 +230,7 @@
     .atas { margin:0 -16px 16px; padding:10px 16px; position:static; }
     .dua, .panggung { grid-template-columns:1fr; } .angka { border-left:0; border-top:1px solid var(--garis); gap:10px; }
   }
+  @media (max-width:760px) { .ruangTonton, .ruangTonton.datar { grid-template-columns:minmax(0,1fr); } .layar { position:static; } .bingkai { max-height:58vh; } .tautanDrive { margin-left:0; } .galeri { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
   @media (max-width:640px) {
     h1 { font-size:26px; } .angka b { font-size:24px; }
     .jalur { grid-template-columns:repeat(6,1fr); } .jalur button { grid-column:span 2; padding:10px 12px; } .jalur button:nth-child(n+4) { grid-column:span 3; }
@@ -257,9 +272,11 @@
     <button type="button" data-buka="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4zM13 20h7v-9h-7zM4 20h7v-4H4zM13 8h7V4h-7z"/></svg><span>Dashboard</span></button>
     <button type="button" data-buka="konten"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5l-2 4M14 5l-2 4M20 5l-2 4"/></svg><span>Konten</span></button>
     <button type="button" data-buka="kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
+    <button type="button" data-buka="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 8.500v7l6-3.500z"/></svg><span>Video</span></button>
     <span class="bagian">Membuat konten</span>
     <button type="button" data-buka="template"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Template</span></button>
     <button type="button" data-buka="impor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 20h16"/></svg><span>Impor</span></button>
+    <button type="button" data-buka="pustaka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c0-1 1-2 2-2h4l2 2h8c1 0 2 1 2 2v8c0 1-1 2-2 2H5c-1 0-2-1-2-2z"/><path d="M12 10.500v5M9.500 13h5"/></svg><span>Pustaka bahan</span></button>
     <span class="bagian">Pertumbuhan</span>
     <button type="button" data-buka="analisis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 12l4 3 6-8M15 7h5v5"/></svg><span>Analisis pintar</span></button>
     <button type="button" data-buka="followers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.700-6 6-6s6 2.500 6 6M18 8v6M15 11h6"/></svg><span>Followers</span></button>
@@ -453,6 +470,43 @@
       </div>
     </section>
 
+    <section data-hal="video">
+      <div class="galeri" id="galeri"></div>
+      <p class="kosong" id="gKosong" hidden></p>
+    </section>
+
+    <section data-hal="pustaka">
+      <div class="kotak" id="belumDrive" hidden><h2>Hubungkan Google Drive dulu</h2><p>Buka Google Sheets, klik menu <b>Konten Kartun</b>, lalu <b>4. Hubungkan Google Drive</b>. Tempel tautan folder Drive Anda. Setelah itu halaman ini bisa dipakai.</p></div>
+      <div id="isiPustaka">
+        <div class="kotak">
+          <h2>Tambah bahan</h2><p class="redup">File masuk ke Google Drive, lalu disalin sendiri ke MacBook dalam 5 menit selama n8n menyala. Anda juga bisa menaruh file langsung di foldernya.</p>
+          <div class="isian">
+            <label class="p3">Jenis bahan <select id="bJenis"></select></label>
+            <label class="p3">File <input id="bFile" type="file" multiple></label>
+            <p class="p6 redup" id="bKet"></p>
+          </div>
+          <ul class="laporan" id="bLapor" aria-live="polite"></ul>
+          <div class="bawah"><button type="button" class="utama" id="bKirim">Unggah</button><span id="bTautan" class="tautanDrive"></span></div>
+        </div>
+        <form class="kotak" id="fSuara" style="margin-top:18px">
+          <h2>Buat suara baru</h2><p class="redup">Gambarkan karakternya, lalu suara itu muncul di semua pilihan pencerita.</p>
+          <div class="isian">
+            <label class="p3">Nama suara <input name="nama" required maxlength="40" placeholder="nenek dapur"></label>
+            <label class="p3">Suara dasar <select name="dasar"></select></label>
+            <label class="p6">Ciri suara <textarea name="ciri" rows="3" required placeholder="Nenek 80 tahun dari Solo, suaranya serak dan bergetar, bicara pelan sambil terkekeh, lalu berbisik di bagian seram."></textarea></label>
+            <label class="p2">Tinggi nada <select name="tinggi"><option value="">Asli</option><option value="115">Berat, pria (115 Hz)</option><option value="145">Pria ringan (145 Hz)</option><option value="190">Nenek berat (190 Hz)</option><option value="205">Nenek (205 Hz)</option><option value="225">Wanita muda (225 Hz)</option><option value="270">Anak kecil (270 Hz)</option></select></label>
+            <label class="p2">Kecepatan <select name="tempo"><option value="0.9">Pelan</option><option value="0.96">Agak pelan</option><option value="1" selected>Biasa</option><option value="1.06">Agak cepat</option></select></label>
+            <label class="p2">Getaran orang tua <select name="getar"><option value="0">Tidak ada</option><option value="0.06">Halus</option><option value="0.14">Kuat</option></select></label>
+            <label class="p3">Gema <select name="gema"><option value="tidak">Tidak ada</option><option value="ringan">Ringan</option><option value="jauh">Jauh, seperti hantu</option><option value="berlapis">Berlapis</option><option value="radio">Radio lama</option></select></label>
+            <label class="p3">Keterangan singkat <input name="keterangan" maxlength="80" placeholder="untuk cerita dapur"></label>
+          </div>
+          <div class="bawah"><button class="utama" id="sSimpan">Simpan suara</button></div>
+        </form>
+        <div class="kepalaRekap"><h2>Isi pustaka di MacBook</h2></div>
+        <div class="bungkus rekap"><table><thead><tr><th>Jenis</th><th>Nama</th></tr></thead><tbody id="bIsi"></tbody></table></div>
+      </div>
+    </section>
+
     <section data-hal="setelan">
       <form class="kotak" id="fSetelan">
         <h2>Kanal</h2><p class="redup">Dipakai di dashboard, form, dan prompt</p>
@@ -500,6 +554,9 @@
           <label class="p2">Jenis cerita <select id="vJenis"></select></label>
           <label class="p2">Pencerita <select id="vPencerita"></select></label>
           <label class="p2">Logat <select id="vLogat"></select></label>
+          <label class="p2">Gaya visual <select id="vGaya"></select></label>
+          <label class="p2">Transisi <select id="vTransisi"></select></label>
+          <label class="p2">Subtitle <select id="vSubtitle"></select></label>
         </div>
         <div id="vTokoh"></div>
         <div id="vAdegan"></div>
@@ -547,6 +604,32 @@
     <div class="bawah"><div class="kanan"><button type="button" id="tutupGerak">Tutup</button><button type="button" class="utama" id="renderGerak">Render ulang</button></div></div>
   </form>
 </dialog>
+<dialog id="tontonDlg" aria-labelledby="jdTonton">
+  <form method="dialog" id="fTonton">
+    <div class="kepalaTonton"><div><h2 id="jdTonton"></h2><p class="redup" id="ketTonton"></p></div><button type="button" id="tutupTonton">Tutup</button></div>
+    <div class="pesan salah" id="pesanTonton" role="alert" hidden></div>
+    <div class="ruangTonton">
+      <div class="layar">
+        <div class="bingkai" id="bingkai"><video id="pemutar" controls playsinline preload="auto"></video><p id="muatVideo" aria-live="polite"></p></div>
+        <div class="aksi" id="aksiVideo"></div>
+      </div>
+      <div class="revisi" id="kotakRevisi">
+        <h3>Revisi</h3>
+        <div class="isian">
+          <label class="p6">Pencerita <select id="rPencerita"></select></label>
+          <label class="p3">Gaya visual <select id="rGaya"></select></label>
+          <label class="p3">Transisi <select id="rTransisi"></select></label>
+          <label class="p2">Subtitle <select id="rSubtitle"></select></label>
+          <label class="p2">Volume musik <select id="rMusik"></select></label>
+          <label class="p2">Volume efek <select id="rEfek"></select></label>
+        </div>
+        <div id="rAdegan"></div>
+      </div>
+    </div>
+    <div class="kakiTonton"><p class="redup" id="ketRevisi" aria-live="polite"></p>
+    <div class="bawah"><button type="button" id="rSkrip">Buka skrip lengkap</button><div class="kanan"><button type="button" id="rSimpan" disabled>Simpan revisi</button><button type="button" class="utama" id="rRender">Simpan dan render ulang</button></div></div></div>
+  </form>
+</dialog>
 <dialog id="lapor" aria-labelledby="jdLapor">
   <form method="dialog">
     <h2 id="jdLapor">Laporan sebelum render</h2>
@@ -564,7 +647,7 @@ var URL_APP = '', KODE_OTOMATIS = '';
 
 var SIMPAN = 'kode_masuk_konten_kartun', HARI = 864e5;
 var kunci = '', S = null, idEdit = '', yakin = false, geser = 0, siapImpor = [], pernah = false;
-var JUDUL = { akun: 'Kelola akun', analisis: 'Analisis pintar', followers: 'Followers', views: 'Views',  dashboard: 'Dashboard', konten: 'Konten', kalender: 'Kalender', template: 'Template skrip', impor: 'Impor', setelan: 'Pengaturan' };
+var JUDUL = { video: 'Video', pustaka: 'Pustaka bahan', akun: 'Kelola akun', analisis: 'Analisis pintar', followers: 'Followers', views: 'Views',  dashboard: 'Dashboard', konten: 'Konten', kalender: 'Kalender', template: 'Template skrip', impor: 'Impor', setelan: 'Pengaturan' };
 
 /* ---------- alat bantu ---------- */
 function el(id) { return document.getElementById(id); }
@@ -613,7 +696,7 @@ function panggil(fungsi, args, sukses, gagal) {
   jalan();
 }
 function panggilSekali(fungsi, args, sukses, gagal) {
-  var batas = new AbortController(), t = setTimeout(function () { batas.abort(); }, 60000);
+  var batas = new AbortController(), t = setTimeout(function () { batas.abort(); }, fungsi === 'unggahBahan' ? 300000 : fungsi === 'ambilVideo' ? 120000 : 60000);
   fetch(URL_APP, { method: 'POST', redirect: 'follow', credentials: 'omit', signal: batas.signal,
                    body: JSON.stringify({ api: 'dashboard', fungsi: fungsi, args: args, kunci: kunci }) })
     .then(function (x) { return x.text(); })
@@ -710,6 +793,7 @@ function kirimLogo() {                  // supaya tab alamat /exec memakai logo 
   panggilSekali('simpanIkon', [new URL('ikon-192.png', location.href).href], function () {}, function () { simpanLokal('logoTerkirim', null); });
 }
 function terima(h) {
+  gabungPustaka(h);
   if (!dariSimpanan) setTimeout(kirimLogo, 0);
   S = h;
   if (!dariSimpanan) { terakhir = Date.now(); simpanLokal('rekapTerakhir', h); }
@@ -745,6 +829,8 @@ function buka(hal) {
   pesan('pesan', '');
   if (hal === 'dashboard') dashboard();
   if (hal === 'analisis') analisis();
+  if (hal === 'video') galeri();
+  if (hal === 'pustaka') pustaka();
   daftarGagal();
   keAtas();
 }
@@ -959,6 +1045,11 @@ function solusi(r) {                   // hasil: { sebab, langkah[], ganti: [lam
   else if ((m = /Jenis konten '([^']+)' tidak dikenal/.exec(t))) salahNama('Bentuk konten', m[1], JENIS_KONTEN);
   else if ((m = /Gerak '([^']+)' tidak ada/.exec(t))) salahNama('Gerak', m[1], ['hujan', 'kabut', 'bara', 'tanpa']);
   else if ((m = /Potongan '([^']+)' tidak dikenal/.exec(t))) salahNama('Potongan', m[1], ['cepat', 'sedang', 'tenang']);
+  else if ((m = /Gaya visual '([^']+)' tidak dikenal/.exec(t))) salahNama('Gaya visual', m[1], GAYA);
+  else if ((m = /Transisi '([^']+)' tidak dikenal/.exec(t))) salahNama('Transisi', m[1], TRANSISI);
+  else if ((m = /Subtitle '([^']+)' tidak dikenal/.exec(t))) salahNama('Subtitle', m[1], SUBTITLE);
+  else if ((m = /Kualitas '([^']+)' tidak dikenal/.exec(t))) salahNama('Kualitas', m[1], ['cepat', 'tinggi', 'maksimal']);
+  else if ((m = /Volume '([^']+)' tidak dikenal/.exec(t))) salahNama('Volume', m[1], VOLUME);
   else if (/Format '/.test(t)) { h.ubah = true; h.langkah = ['Klik Ubah skrip, lalu pilih Ukuran video: tegak 9:16 atau mendatar 16:9.']; }
   else if (/Kuota suara Gemini/.test(t)) { h.sebab = 'Kuota suara gratis Gemini hari ini sudah habis. Skrip Anda tidak salah.'; h.langkah = ['Tunggu sampai lewat jam 15.00 WIB, saat kuotanya diisi lagi.', 'Klik Render ulang. Suara yang sudah sempat direkam tidak direkam lagi.']; }
   else if (/Kunci Gemini ditolak/.test(t)) h.langkah = ['Di MacBook, buka Terminal dan jalankan: bash ~/TikTok_Affiliate_Auto/pasang_suara.sh', 'Tempel kunci Gemini yang baru, lalu klik Render ulang.'];
@@ -1044,7 +1135,7 @@ function jadwalkanProgres() {          // hanya bertanya ke Google saat ada yang
   }, prosesKini || Date.now() < cepatSampai ? 5000 : 30000);
 }
 function amanDimuat() {                // jangan menimpa isian yang belum disimpan
-  return !(el('dialog').open || el('lapor').open || el('iTeks').value.trim() || el('fFollowers').elements.total.value ||
+  return !(el('dialog').open || el('tontonDlg').open || el('lapor').open || el('iTeks').value.trim() || el('fFollowers').elements.total.value ||
     Array.prototype.some.call(document.querySelectorAll('#vIsian input'), function (i) { return i.value !== i.dataset.lama; }) || !document.querySelector('[data-hal=setelan]').hidden || !document.querySelector('[data-hal=akun]').hidden);
 }
 
@@ -1282,6 +1373,11 @@ function tabel() {
       var gr = tombol('Buat bergerak', '', function () { bukaGerak(r); });
       gr.setAttribute('aria-label', 'Buat bergerak ' + r.judul);
       u.append(gr, ' ');
+    }
+    if (infoVideo(r)) {
+      var to = tombol('Tonton', '', function () { tonton(r); });
+      to.setAttribute('aria-label', 'Tonton ' + r.judul);
+      u.append(to, ' ');
     }
     if (bisaUlang(r)) {
       var ru = tombol('Render ulang', '', function () { ulang([r.id], ru); });
@@ -1566,6 +1662,12 @@ function atributSkrip(teks) {
 }
 
 var LOGO_CADANGAN = 'data:image/png;base64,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';
+var GAYA = ['sinematik', 'horor', 'hangat', 'cerah', 'film tua', 'hitam putih', 'polos'];
+var TRANSISI = ['pudar', 'gelap', 'kilat', 'geser', 'lingkaran', 'kabur', 'zoom', 'potong'];
+var SUBTITLE = ['karaoke', 'klasik', 'kotak', 'mati'];
+var VOLUME = ['mati', 'pelan', 'sedang', 'keras'];
+var SUARA_DASAR = { 'Wanita': { Gacrux: 'matang', Achernar: 'lembut', Vindemiatrix: 'halus', Sulafat: 'hangat', Kore: 'tegas', Despina: 'mulus', Autonoe: 'terang', Erinome: 'jernih', Laomedeia: 'ceria', Leda: 'muda', Aoede: 'ringan', Callirrhoe: 'santai', Pulcherrima: 'lugas', Zephyr: 'cerah' },
+  'Pria': { Algenib: 'serak', Algieba: 'dalam dan mulus', Charon: 'jelas', Enceladus: 'berdesah', Iapetus: 'jernih', Orus: 'tegas', Alnilam: 'mantap', Rasalgethi: 'informatif', Sadaltager: 'berwibawa', Schedar: 'datar', Umbriel: 'santai', Achird: 'ramah', Zubenelgenubi: 'sehari-hari', Puck: 'riang', Fenrir: 'bersemangat', Sadachbia: 'lincah' } };
 var JENIS_KONTEN = ['cerita', 'drama', 'iklan', 'lagu', 'pembelajaran'];
 var NAMA_BENTUK = ['Cerita', 'Komedi', 'Komedi hantu', 'Kisah nabi', 'Kisah sahabat', 'Drama', 'Iklan', 'Lagu', 'Pembelajaran'];
 var BENTUK = [{"kunci": "cerita", "nama": "Cerita", "ket": "Kisah dengan pencerita: misteri, haru, petualangan, dongeng, dan horor.", "siap": "5 gambar tegak", "aturan": "cerita misteri, haru, atau petualangan. Pilih [Cerita: ...] yang cocok.", "contoh": {"judul": "Payung Merah di Halte", "platform": "TikTok", "skrip": "[Jenis: cerita]\n[Format: 9:16]\n[Cerita: misteri]\n[Pencerita: abang]\n[Logat: netral]\n[Cover: PAYUNG MERAH DI HALTE]\n[Adegan 1]\n[Musik: misteri]\n[Efek: hujan]\nKalau lagi hujan, terus ada orang asing kasih kamu payung, kamu terima nggak?\n[Adegan 2]\n[Musik: misteri]\n[Efek: gerimis]\nJadi malam itu si Dimas nunggu bus terakhir. Haltenya sepi. Tahu-tahu ada nenek kecil duduk di sebelahnya, bajunya kering, padahal hujan deras.\n[Adegan 3]\n[Musik: tegang]\nNeneknya senyum, terus nyodorin payung merah. Katanya, \"Pakai saja, Nak. Tapi besok kembalikan, ya.\"\n[Adegan 4]\n[Musik: tegang]\nBesoknya Dimas balik ke halte itu. {pintu} Penjaga warung di seberang langsung pucat lihat payungnya. \"Itu payung ibu saya, Mas. Beliau sudah nggak ada dari tahun lalu.\"\n[Adegan 5]\n[Musik: haru]\nDimas taruh payung itu pelan-pelan di bangku halte. Dan malamnya, waktu hujan turun lagi, payung itu sudah nggak ada. Menurut kamu, siapa yang ambil?", "caption": "Kalau kamu jadi Dimas, payungnya kamu terima nggak?", "hashtag": "#ceritamisteri #kartunindonesia #ceritapendek", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Dimas, a young man with short hair in a green jacket, waits alone at a small bus stop in heavy night rain, looking at the camera.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A tiny old woman in a dry batik dress sits beside Dimas at the rainy bus stop, he looks at her in surprise.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Close-up, the old woman smiles kindly and offers a red umbrella.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Daylight, Dimas holds the red umbrella in front of a small shop, the shopkeeper looks pale and shocked.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Night rain, the red umbrella rests alone on the bus stop bench under a street lamp."}}, {"kunci": "komedi_hantu", "nama": "Komedi hantu", "ket": "Hantu yang justru lucu. Tegang di awal, meledak di akhir.", "siap": "6 gambar tegak", "aturan": "komedi hantu. Tokoh hantunya lucu dan apes. Bangun suasana seram lebih dulu, lalu patahkan dengan kejutan yang kocak. Lelucon datang dari situasi, bukan dari mengejek fisik, suku, atau agama.", "contoh": {"judul": "Kuntilanak Salah Kamar", "platform": "TikTok", "skrip": "[Jenis: cerita]\n[Format: 9:16]\n[Cerita: komedi hantu]\n[Pencerita: ekspresif]\n[Logat: netral]\n[Tokoh: KUNTI = arwah wanita]\n[Tokoh: BOBI = anak kos]\n[Cover: KUNTILANAK SALAH KAMAR]\n[Adegan 1]\n[Musik: misteri]\n[Efek: angin]\nJam dua belas malam, pintu kamar kos Bobi kebuka sendiri. {pintu} Pelan-pelan... dan dia bukannya takut, malah kesal.\n[Adegan 2]\n[Musik: misteri]\nKUNTI: Hihihi! Aku datang...\nBOBI: Mbak, tutup pintunya. Nyamuk masuk semua.\n[Adegan 3]\n[Musik: lucu]\nKUNTI: Kamu tidak takut padaku?\nBOBI: Takut mana, sama ibu kos nagih uang sewa? Mbak masih kalah serem.\n[Adegan 4]\n[Musik: lucu]\nKUNTI: Sebentar. Ini kamar nomor tujuh, kan?\nBOBI: Ini kamar satu, Mbak. Angkanya copot, jadi kebalik.\n[Adegan 5]\n[Musik: tegang]\n[Efek: ketukan]\nTiba-tiba ada yang mengetuk keras. Suara ibu kos! Bobi langsung sembunyi di bawah kasur. Eh, ternyata Mbak Kunti sudah duluan di sana.\n[Adegan 6]\n[Musik: lucu]\nKUNTI: Geser dikit. Aku juga belum bayar.", "caption": "Lebih takut hantu atau ibu kos? Jujur di komentar!", "hashtag": "#komedihantu #kartunlucu #anakkos", "catatan": "Semua tokoh rekaan. Lucunya datang dari situasi, bukan dari mengejek orang.\nGambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Dark dorm room, the door opens by itself, Bobi, a chubby student in a striped shirt, looks annoyed under a blanket.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A cute funny ghost woman with long black hair and a white dress poses dramatically at the door, Bobi waves a mosquito away.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The ghost looks offended with hands on hips, Bobi shows an empty wallet.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. They both look at a door number hanging upside down, confused faces.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The ghost and Bobi hide together under the bed, wide scared eyes, a big shadow at the door.\nGambar 6: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Close-up under the bed, the ghost shyly nudges Bobi, comic expression."}}, {"kunci": "komedi", "nama": "Komedi", "ket": "Situasi lucu sehari-hari dengan percakapan cepat.", "siap": "5 gambar tegak", "aturan": "komedi sehari-hari. Percakapan pendek dan cepat, dengan kejutan di akhir. Lelucon datang dari situasi, bukan dari mengejek fisik, suku, atau agama.", "contoh": {"judul": "Tante Rere Diet", "platform": "TikTok", "skrip": "[Jenis: cerita]\n[Format: 9:16]\n[Cerita: komedi]\n[Pencerita: kakak]\n[Logat: Betawi]\n[Tokoh: TANTE RERE = ibu]\n[Tokoh: UDIN = anak]\n[Cover: DIET HARI PERTAMA]\n[Adegan 1]\n[Musik: gembira]\nHari ini Tante Rere resmi diet. Katanya sih, serius banget.\n[Adegan 2]\n[Musik: lucu]\nTANTE RERE: Udin, mulai sekarang Tante tidak makan gorengan. Titik!\nUDIN: Oke, Tante. Berarti yang di belakang Tante punya siapa?\n[Adegan 3]\n[Musik: lucu]\nTante Rere pelan-pelan menoleh. Ada sepiring bakwan, masih hangat. <gasp>\n[Adegan 4]\n[Musik: seru]\nTANTE RERE: Ini bukan gorengan. Ini sayur yang pakai jaket.\nUDIN: Terus tahunya?\nTANTE RERE: Itu kedelai lagi liburan.\n[Adegan 5]\n[Musik: lucu]\nLima menit kemudian piringnya bersih. Dietnya bagaimana? Mulai lagi hari Senin. Senin yang mana, itu rahasia.", "caption": "Tag teman yang dietnya selalu mulai hari Senin.", "hashtag": "#komedi #kartunlucu #videolucu", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Tante Rere, a cheerful woman in a pink tracksuit and headscarf, poses proudly in a colorful living room.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Tante Rere points a finger firmly, Udin, a small boy in a yellow shirt, looks behind her with a grin.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Tante Rere slowly turns, eyes wide, looking at a steaming plate of vegetable fritters.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Tante Rere holds a fritter like a precious jewel, explaining to the doubtful boy.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. An empty plate, Tante Rere lies on the sofa smiling, the boy shakes his head."}}, {"kunci": "drama", "nama": "Drama", "ket": "Percakapan antar tokoh, masing-masing punya suara dan warna teks sendiri.", "siap": "5 gambar tegak", "aturan": "drama pendek dengan percakapan 2 sampai 4 tokoh, konflik yang jelas, dan akhir yang menyentuh. [Teks: ...] dipakai untuk keterangan tempat atau waktu.", "contoh": {"judul": "Bekal yang Tertinggal", "platform": "TikTok", "skrip": "[Jenis: drama]\n[Format: 9:16]\n[Pencerita: kakak]\n[Logat: netral]\n[Tokoh: IBU = ibu]\n[Tokoh: RAKA = abang]\n[Tokoh: SARI = gadis]\n[Cover: BEKAL YANG TERTINGGAL]\n[Adegan 1]\n[Teks: Senin pagi]\n[Musik: haru]\nIBU: Raka, ini bekalnya, Nak. Ibu masak dari subuh.\nRAKA: Nggak usah, Bu. Malu dilihat teman-teman.\n[Adegan 2]\n[Teks: Di sekolah]\n[Musik: tegang]\n[Efek: langkah]\nRAKA: Bekalku kutinggal di rumah. Kalian makan apa hari ini?\nSARI: Enak ya, kamu dibawakan bekal. Ibuku sudah nggak bisa masak lagi, Ka.\nRAKA: Maksud kamu?\nSARI: Sudah dua tahun beliau pergi.\n[Adegan 3]\n[Musik: sedih]\nRaka diam. Bel istirahat belum selesai berbunyi, tapi dia sudah lari pulang.\n[Adegan 4]\n[Teks: Di rumah]\n[Musik: haru]\nRAKA: Bu! Bekalnya masih ada?\nIBU: Masih, Nak. Kenapa kamu pulang? Kamu sakit?\nRAKA: Nggak, Bu. Raka cuma lapar. Lapar masakan Ibu.\n[Adegan 5]\n[Musik: haru]\nIBU: Besok mau dibawakan lagi?\nRAKA: Dua, Bu. Satu lagi buat Sari.", "caption": "Tag orang yang masakannya paling kamu rindukan.", "hashtag": "#dramapendek #ibu #kartunindonesia", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Morning kitchen, a mother in a purple headscarf offers a lunch box, her teenage son Raka in a white and grey school uniform looks away.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. School yard, Raka talks to Sari, a girl in a white headscarf, she looks down sadly.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Raka runs home through a small neighbourhood street, worried face.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Raka stands at the kitchen door out of breath, the mother holds the lunch box, surprised.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Mother and son eat together at a small wooden table, both smiling."}}, {"kunci": "kisah_nabi", "nama": "Kisah nabi", "ket": "Dibacakan pencerita, dengan sumber ayat di layar.", "siap": "6 gambar pemandangan tanpa manusia", "aturan": "kisah nabi. Ambil hanya dari Al-Qur'an dan hadis sahih, lalu tulis sumbernya di caption dan di [Teks: ...]. Jangan menambah peristiwa atau ucapan yang tidak ada sumbernya. Hanya suara pencerita, tanpa baris NAMA: ucapan. Prompt gambar tidak boleh menampilkan nabi, keluarganya, atau sahabat, dan tidak boleh menggantinya dengan sosok atau cahaya. Pakai pemandangan, benda, dan bangunan.", "contoh": {"judul": "Nabi Ibrahim dan Api yang Dingin", "platform": "TikTok", "skrip": "[Jenis: cerita]\n[Format: 9:16]\n[Cerita: kisah nabi]\n[Pencerita: ustadz]\n[Logat: netral]\n[Cover: API YANG MENJADI DINGIN]\n[Adegan 1]\n[Efek: api]\nPernah membayangkan ada api besar yang tidak membakar? Kisah ini ada di dalam Al-Qur'an, surah Al-Anbiya.\n[Adegan 2]\n[Efek: angin]\nKaum Nabi Ibrahim alaihissalam menyembah berhala. Beliau mengajak mereka berpikir. Bagaimana mungkin menyembah sesuatu yang tidak bisa memberi manfaat, dan tidak bisa pula memberi mudarat?\n[Adegan 3]\n[Efek: api]\nMereka kehabisan jawaban, lalu marah. Mereka berkata, bakarlah dia, dan bantulah tuhan-tuhan kalian.\n[Adegan 4]\n[Efek: api]\n[Teks: QS Al-Anbiya: 69]\nTetapi Allah berfirman, wahai api, jadilah dingin dan keselamatan bagi Ibrahim.\n[Adegan 5]\n[Efek: angin]\nApi itu pun tidak mencelakai beliau. Rencana jahat kaumnya gagal, dan merekalah yang merugi.\n[Adegan 6]\nSaat kita sudah berada di jalan yang benar, jangan takut sendirian. Pertolongan Allah bisa datang dari arah yang tidak kita sangka.", "caption": "Sumber: QS Al-Anbiya ayat 66 sampai 70. Bagikan kalau bermanfaat.", "hashtag": "#kisahnabi #nabiibrahim #belajarislam", "catatan": "PENTING: jangan menggambar nabi, keluarganya, atau sahabat, dan jangan menggantinya dengan sosok cahaya. Pakai pemandangan, benda, dan bangunan saja.\nPeriksa lagi ayat dan maknanya sebelum tayang.\nGambar 1: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. A huge bonfire glows in an ancient desert at night.\nGambar 2: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Empty ancient Mesopotamian temple with stone pillars and dust in the air.\nGambar 3: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Large piles of firewood stacked in an empty ancient city square at dusk.\nGambar 4: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Close-up of fire turning soft and calm, blue and gold colors, peaceful mood.\nGambar 5: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Quiet desert at dawn with cold ashes and thin smoke.\nGambar 6: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Wide sunrise over desert hills, open sky."}}, {"kunci": "kisah_sahabat", "nama": "Kisah sahabat", "ket": "Keteladanan para sahabat, dengan sumber di layar.", "siap": "6 gambar pemandangan tanpa manusia", "aturan": "kisah sahabat nabi. Ambil hanya dari Al-Qur'an, hadis sahih, atau kitab sirah yang diakui, lalu tulis sumbernya di caption dan di [Teks: ...]. Jangan menambah peristiwa atau ucapan yang tidak ada sumbernya. Hanya suara pencerita, tanpa baris NAMA: ucapan. Prompt gambar tidak boleh menampilkan nabi, keluarganya, atau sahabat, dan tidak boleh menggantinya dengan sosok atau cahaya. Pakai pemandangan, benda, dan bangunan.", "contoh": {"judul": "Abu Bakar di Gua Tsur", "platform": "TikTok", "skrip": "[Jenis: cerita]\n[Format: 9:16]\n[Cerita: kisah sahabat]\n[Pencerita: ustadz]\n[Logat: netral]\n[Cover: DUA ORANG DI DALAM GUA]\n[Adegan 1]\n[Efek: angin]\nKalau sahabatmu dikejar musuh, kamu berani menemaninya? Abu Bakar radhiyallahu anhu berani.\n[Adegan 2]\n[Efek: jangkrik]\nSaat hijrah, beliau menemani Rasulullah shallallahu alaihi wasallam meninggalkan Makkah. Keduanya berlindung di Gua Tsur.\n[Adegan 3]\n[Efek: langkah]\nOrang-orang Quraisy mencari sampai dekat sekali dengan gua. Abu Bakar cemas. Bukan untuk dirinya, tetapi untuk Rasulullah.\n[Adegan 4]\n[Teks: QS At-Taubah: 40]\nLalu Rasulullah menenangkan beliau. Jangan engkau bersedih, sesungguhnya Allah bersama kita.\n[Adegan 5]\n[Efek: angin]\nAllah menurunkan ketenangan. Mereka selamat, dan perjalanan ke Madinah pun berlanjut.\n[Adegan 6]\nSahabat sejati bukan hanya hadir saat senang. Siapa sahabat yang selalu menemani kamu saat sulit? Doakan dia hari ini.", "caption": "Sumber: QS At-Taubah ayat 40. Tag sahabat yang selalu ada.", "hashtag": "#kisahsahabat #abubakar #hijrah", "catatan": "PENTING: jangan menggambar nabi, keluarganya, atau sahabat, dan jangan menggantinya dengan sosok cahaya. Pakai pemandangan, benda, dan bangunan saja.\nPeriksa lagi ayat, hadis, dan maknanya sebelum tayang.\nGambar 1: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Rocky mountains near ancient Makkah at night, stars.\nGambar 2: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Entrance of a small cave on a rocky mountain, moonlight.\nGambar 3: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Footprints in the sand leading toward the cave.\nGambar 4: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. View from inside the cave toward a calm dawn sky.\nGambar 5: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. A desert trail with camel footprints at sunrise.\nGambar 6: Cinematic landscape illustration, soft natural light, no text, no logo, vertical 9:16, no people, no human figure, no silhouette. Green oasis with palm trees far away, warm morning light."}}, {"kunci": "pengetahuan", "nama": "Pengetahuan", "ket": "Menjawab satu pertanyaan sains atau fakta umum.", "siap": "5 gambar tegak, sisi atas kosong", "aturan": "pengetahuan umum atau sains. Jawab satu pertanyaan saja, dengan perumpamaan sehari-hari. Semua fakta harus benar. Tandai di catatan kalau ada yang perlu saya periksa.", "contoh": {"judul": "Kenapa Langit Berwarna Biru", "platform": "TikTok", "skrip": "[Jenis: pembelajaran]\n[Format: 9:16]\n[Pencerita: kakak]\n[Cover: KENAPA LANGIT BIRU?]\n[Adegan 1]\n[Musik: gembira]\nMatahari kelihatan putih kekuningan, tapi kok langitnya biru? Ini jawabannya.\n[Adegan 2]\n[Musik: kampung]\n[Teks: Cahaya matahari = campuran warna]\nCahaya matahari itu sebenarnya campuran semua warna, persis seperti warna pelangi.\n[Adegan 3]\n[Musik: kampung]\n[Teks: Biru lebih mudah menyebar | Merah lebih lurus jalannya]\nWaktu masuk ke udara, cahayanya menabrak molekul yang kecil sekali. Warna biru jauh lebih mudah tersebar ke segala arah daripada merah.\n[Adegan 4]\n[Musik: gembira]\n[Teks: Namanya hamburan Rayleigh]\nJadi ke mana pun kita melihat, cahaya biru datang dari seluruh langit. Namanya hamburan Rayleigh.\n[Adegan 5]\n[Musik: gembira]\n[Ajakan: KENAPA SENJA MERAH?]\nNah, sekarang giliran kamu. Kalau begitu, kenapa langit senja justru merah? Tulis di komentar!", "caption": "Pernah ditanya anak kecil begini dan bingung jawabnya?", "hashtag": "#sains #pengetahuan #belajarbareng", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A curious girl in a yellow raincoat looks up at a bright blue sky, large empty space above.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Sunlight passes through a glass prism and becomes a rainbow, large empty space above.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Tiny friendly air molecules bounce blue light rays in all directions, large empty space above.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The girl spins happily on a hill under a wide blue sky.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The girl points at an orange sunset with a questioning face."}}, {"kunci": "sejarah", "nama": "Sejarah", "ket": "Peristiwa penting yang diceritakan seperti film.", "siap": "5 gambar tegak, sisi atas kosong", "aturan": "sejarah. Ceritakan satu peristiwa secara berurutan. Tanggal, nama, dan tempat ditulis di [Teks: ...] dan harus benar. Bedakan fakta dari pendapat, dan tulis sumbernya di catatan.", "contoh": {"judul": "Malam Sebelum Proklamasi", "platform": "TikTok", "skrip": "[Jenis: pembelajaran]\n[Format: 9:16]\n[Pencerita: bapak]\n[Cover: MALAM SEBELUM PROKLAMASI]\n[Adegan 1]\n[Musik: misteri]\nTahukah kamu, sehari sebelum Indonesia merdeka, Soekarno dan Hatta justru dibawa pergi oleh para pemuda?\n[Adegan 2]\n[Musik: tegang]\n[Teks: 16 Agustus 1945 | Rengasdengklok, Karawang]\nEnam belas Agustus, sebelum fajar, keduanya dibawa ke Rengasdengklok. Para pemuda ingin kemerdekaan segera diumumkan, tanpa menunggu Jepang.\n[Adegan 3]\n[Musik: tegang]\n[Efek: jam]\n[Teks: Rumah Laksamana Maeda]\nMalamnya mereka kembali ke Jakarta. Di rumah Laksamana Maeda, naskah proklamasi dirumuskan sampai dini hari, lalu diketik oleh Sayuti Melik.\n[Adegan 4]\n[Musik: haru]\n[Teks: 17 Agustus 1945 | Pegangsaan Timur 56]\nPaginya, sekitar pukul sepuluh, di Jalan Pegangsaan Timur nomor lima puluh enam, Soekarno membacakan proklamasi, didampingi Hatta.\n[Adegan 5]\n[Musik: haru]\n[Ajakan: SIAPA PAHLAWAN FAVORITMU?]\nSemalam tanpa tidur, demi satu kata, merdeka. Kisah pahlawan siapa lagi yang mau kamu dengar?", "caption": "Peristiwa Rengasdengklok dalam satu menit. Simpan buat belajar!", "hashtag": "#sejarahindonesia #proklamasi #belajarsejarah", "catatan": "Periksa tanggal, nama, dan tempat di buku atau sumber resmi sebelum tayang.\nGambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. 1945 Jakarta street before dawn, an old car waits with its lights on, blue mist.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A simple wooden Javanese house among rice fields before sunrise, young men with 1940s clothes stand guard.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. 1940s Dutch colonial house interior at night, a typewriter and papers on a table under a warm lamp, wall clock.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Morning crowd in 1940s clothes in front of a colonial house, a red and white flag rises on a bamboo pole, seen from behind.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The red and white flag waves against a bright morning sky."}}, {"kunci": "tokoh", "nama": "Tokoh inspiratif", "ket": "Perjalanan hidup seorang tokoh dan pelajarannya.", "siap": "5 gambar tegak, sisi atas kosong", "aturan": "tokoh inspiratif. Angkat satu titik balik dalam hidupnya. Tanggal dan nama harus benar. Jangan membuat kutipan palsu, dan tulis sumbernya di catatan.", "contoh": {"judul": "Bangsawan yang Melepas Gelarnya", "platform": "TikTok", "skrip": "[Jenis: pembelajaran]\n[Format: 9:16]\n[Pencerita: bapak]\n[Cover: DIA MELEPAS GELAR BANGSAWANNYA]\n[Adegan 1]\n[Musik: haru]\nDia lahir sebagai bangsawan, tetapi memilih melepas gelarnya supaya lebih dekat dengan rakyat.\n[Adegan 2]\n[Musik: kampung]\n[Teks: Soewardi Soerjaningrat | Lahir 2 Mei 1889]\nNamanya Soewardi Soerjaningrat. Kelak kita mengenalnya sebagai Ki Hajar Dewantara.\n[Adegan 3]\n[Musik: tegang]\n[Teks: 1913: tulisannya mengguncang Belanda]\nTahun seribu sembilan ratus tiga belas, dia menulis, seandainya aku seorang Belanda. Isinya menyindir penjajah, dan dia pun diasingkan ke negeri Belanda.\n[Adegan 4]\n[Musik: haru]\n[Teks: 3 Juli 1922 | Taman Siswa, Yogyakarta]\nDi sana dia justru belajar tentang pendidikan. Setelah pulang, dia mendirikan Taman Siswa, supaya anak-anak pribumi juga bisa sekolah.\n[Adegan 5]\n[Musik: gembira]\n[Ajakan: TAG GURU FAVORITMU]\nItulah sebabnya hari lahirnya kita peringati sebagai Hari Pendidikan Nasional. Tag guru yang paling berjasa buat kamu!", "caption": "Dari pengasingan, lahir sekolah untuk rakyat.", "hashtag": "#kihajardewantara #tokohindonesia #haripendidikan", "catatan": "Periksa tanggal dan nama di buku atau sumber resmi sebelum tayang.\nGambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Old Javanese palace courtyard in Yogyakarta in the early 1900s, warm morning light.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A young Javanese man in a batik headcloth and traditional jacket stands calmly, early 1900s.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The young man writes at a wooden desk by an oil lamp, papers around him, serious face.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A simple open-air classroom in the 1920s, happy children read together with their teacher.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Modern Indonesian students in uniform greet their teacher in front of a school."}}, {"kunci": "kuis", "nama": "Kuis", "ket": "Tebak-tebakan dengan pilihan jawaban dan hitung mundur.", "siap": "5 gambar tegak, sisi atas kosong", "aturan": "kuis. Satu pertanyaan dengan 3 pilihan di [Teks: A. ... | B. ... | C. ...], hitung mundur memakai {jeda}, lalu jawaban dan alasannya. Pastikan hanya satu pilihan yang benar.", "contoh": {"judul": "Tebak Hewan Tiga Jantung", "platform": "TikTok", "skrip": "[Jenis: pembelajaran]\n[Format: 9:16]\n[Pencerita: ekspresif]\n[Cover: TEBAK DALAM 3 DETIK!]\n[Adegan 1]\n[Musik: seru]\nCuma sedikit yang bisa jawab ini. Siap?\n[Adegan 2]\n[Musik: seru]\n[Efek: jam]\n[Teks: A. Paus | B. Gurita | C. Lumba-lumba]\nHewan apa yang punya tiga jantung, delapan lengan, dan darahnya biru? {jeda} Tiga! {jeda} Dua! {jeda} Satu!\n[Adegan 3]\n[Musik: gembira]\n[Teks: Jawabannya B. Gurita]\nJawabannya, gurita! Dua jantungnya memompa darah ke insang, satu lagi ke seluruh tubuh.\n[Adegan 4]\n[Musik: gembira]\n[Teks: Biru karena mengandung tembaga]\nDarahnya biru karena pembawa oksigennya mengandung tembaga, bukan besi seperti darah kita.\n[Adegan 5]\n[Musik: gembira]\n[Ajakan: BENAR ATAU SALAH? KOMENTAR!]\nKamu benar atau salah? Jujur di komentar, dan ikuti untuk kuis berikutnya!", "caption": "Jawab sebelum hitungan habis. Berapa detik kamu?", "hashtag": "#kuis #tebaktebakan #pengetahuan", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. An excited host boy in an orange hoodie points at the camera, colorful quiz stage.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Deep blue sea with three mysterious animal shadows and a big question mark shape made of bubbles, empty space above.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A cute smiling octopus appears with sparkles, empty space above.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The octopus shows its glowing blue veins in a friendly way, empty space above.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The host boy and the octopus wave together, confetti."}}, {"kunci": "pembelajaran", "nama": "Pembelajaran", "ket": "Pelajaran singkat dengan poin yang muncul di layar.", "siap": "5 gambar mendatar, sisi kiri kosong", "aturan": "video pembelajaran. Satu tujuan belajar per video, contoh salah dan benar, lalu latihan singkat di akhir. Poin penting ditulis di [Teks: ... | ...].", "contoh": {"judul": "Jangan Bilang I am agree", "platform": "YouTube", "skrip": "[Jenis: pembelajaran]\n[Format: 16:9]\n[Pencerita: guru]\n[Cover: JANGAN BILANG \"I AM AGREE\"]\n[Adegan 1]\n[Musik: gembira]\nMasih suka bilang I am agree? Hati-hati, itu keliru, lho.\n[Adegan 2]\n[Musik: kampung]\n[Teks: agree = kata kerja | Tidak perlu am, is, are]\nKata agree itu kata kerja, sama seperti eat atau go. Jadi tidak perlu ditambah am di depannya.\n[Adegan 3]\n[Musik: kampung]\n[Teks: Salah: I am agree with you | Benar: I agree with you]\nKita tidak bilang I am eat, kan? Nah, sama juga. Yang benar, I agree with you.\n[Adegan 4]\n[Musik: kampung]\n[Teks: Tidak setuju: I don't agree | Atau: I disagree]\nKalau tidak setuju, bilang I don't agree. Atau lebih singkat, I disagree.\n[Adegan 5]\n[Musik: gembira]\n[Ajakan: TULIS JAWABANMU DI KOMENTAR]\nSekarang coba kamu. Bagaimana bahasa Inggrisnya, saya setuju dengan guru saya? Tulis di komentar, ya!", "caption": "Kesalahan bahasa Inggris yang sering sekali terjadi. Kamu pernah?", "hashtag": "#belajarbahasainggris #grammar #edukasi", "catatan": "Gambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, landscape 16:9. A friendly young male teacher in a navy shirt raises one finger in a colorful classroom, surprised face.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, landscape 16:9. The teacher points at an empty green board on the right side, large empty space on the left.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, landscape 16:9. Two students talk at a desk, one shakes his head, large empty space on the left.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, landscape 16:9. A student shows a thumbs down with a smile, large empty space on the left.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, landscape 16:9. The teacher opens his arms toward the camera, inviting students to answer."}}, {"kunci": "iklan", "nama": "Iklan produk", "ket": "Potongan gambar cepat, tulisan besar, harga, dan ajakan membeli.", "siap": "5 foto atau video produk", "aturan": "iklan produk. Hook di 2 detik pertama, tunjukkan masalah, produk, bukti, harga, lalu ajakan. Kalimat sangat pendek. Pakai [Teks: ...], [Harga: harga lama > harga baru], dan [Ajakan: ...]. Hanya tulis keunggulan dan harga yang saya berikan, jangan mengarang testimoni, diskon, atau stok.", "contoh": {"judul": "Botol Lipat 600 ml", "platform": "TikTok", "skrip": "[Jenis: iklan]\n[Format: 9:16]\n[Pencerita: pembawa iklan]\n[Cover: BOTOL YANG BISA DILIPAT?]\n[Adegan 1]\n[Musik: seru]\n[Teks: TAS PENUH? | BOTOLNYA KEBESARAN?]\nTas kamu penuh, tapi botol minumnya makan tempat sendiri?\n[Adegan 2]\n[Musik: seru]\n[Teks: BISA DILIPAT | JADI SETIPIS DOMPET]\nCoba lihat ini. Habis minum, tinggal tekan, lipat, masuk saku. Beres!\n[Adegan 3]\n[Musik: gembira]\n[Teks: TUTUP RAPAT | MUAT 600 ML]\nMuatnya enam ratus mili, tutupnya rapat, dan gampang dicuci.\n[Adegan 4]\n[Musik: gembira]\n[Teks: HARGA MINGGU INI]\n[Harga: Rp89.000 > Rp59.000]\nHarganya juga ramah. Minggu ini cuma lima puluh sembilan ribu.\n[Adegan 5]\n[Musik: gembira]\n[Ajakan: KLIK KERANJANG KUNING]\nStoknya terbatas, ya. Klik keranjang kuning sekarang!", "caption": "Botol yang bisa masuk saku. Cek keranjang kuning, ya!", "hashtag": "#keranjangkuning #botollipat #tiktokshop", "catatan": "Ganti nama produk, keunggulan, ukuran, dan harga sesuai produk yang sebenarnya. Untuk iklan, pakai foto produk asli sebagai gambar atau video.\nGambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A student struggles to close an overfull backpack with a big bottle sticking out, comic frustration.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Close-up of hands folding a blue silicone water bottle flat, bright studio background.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The blue foldable bottle filled with water, fresh splash, bright yellow background.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The blue foldable bottle on a podium with confetti, bright red and yellow background, empty space above.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. The student smiles and points down with a finger, holding the blue bottle, bright background."}}, {"kunci": "lagu", "nama": "Lagu AI", "ket": "Video lirik karaoke dari lagu yang Anda siapkan.", "siap": "1 file lagu dan 5 gambar tegak", "aturan": "lagu. Tulis lirik asli yang baru, jangan menyalin lagu yang sudah ada. Waktu [0:12] di depan tiap baris boleh perkiraan. Isi catatan dengan prompt musik berbahasa Inggris tanpa menyebut nama penyanyi.", "contoh": {"judul": "Pulang Sebelum Senja", "platform": "TikTok", "skrip": "[Jenis: lagu]\n[Format: 9:16]\n[Lagu: nama_file_lagu]\n[Cover: PULANG SEBELUM SENJA]\n[Adegan 1]\n[0:00] (intro)\n[Adegan 2]\n[0:08] Jalan kecil di tepi sawah\n[0:12] Kaki lelah tetap melangkah\n[Adegan 3]\n[0:16] Angin sore memanggil nama\n[0:20] Rumah kita menunggu di sana\n[Adegan 4]\n[0:24] Pulanglah sebelum senja\n[0:28] Ada teh hangat dan cerita\n[Adegan 5]\n[0:32] Pulanglah, jangan lama\n[0:36] Hati ini rumahnya", "caption": "Lagu buat kamu yang lagi jauh dari rumah.", "hashtag": "#laguai #musikindonesia #lirik", "catatan": "Prompt lagu: warm Indonesian folk pop, acoustic guitar, soft female vocal, 85 BPM, nostalgic and hopeful.\nLirik di contoh ini asli, jadi boleh dipakai.\nGambar 1: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Wide view of green rice fields at golden hour, a small village far away.\nGambar 2: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A young woman in a yellow dress walks on a narrow path beside rice fields.\nGambar 3: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. Wind moves the grass, she turns and smiles toward a small wooden house.\nGambar 4: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. A wooden veranda with two cups of hot tea, warm lamp light, sunset sky.\nGambar 5: Original 3D cartoon style, expressive faces, cinematic warm light, no text, no logo, vertical 9:16. She hugs her grandmother on the veranda at dusk, warm light."}}];
@@ -1752,6 +1854,7 @@ function suasana() {
   var teks = kotakSkrip().value, h = bacaSkrip(teks);
   pilihNilai(el('vBentuk'), h.bentuk); pilihNilai(el('vFormat'), h.format);
   pilihNilai(el('vJenis'), h.jenis); pilihNilai(el('vPencerita'), h.pencerita); pilihNilai(el('vLogat'), h.logat);
+  pilihNilai(el('vGaya'), tag(teks, 'gaya visual').toLowerCase()); pilihNilai(el('vTransisi'), tag(teks, 'transisi').toLowerCase()); pilihNilai(el('vSubtitle'), tag(teks, 'subtitle').toLowerCase());
   var t = el('vTokoh'), a = el('vAdegan');
   t.textContent = a.textContent = '';
   h.tokoh.forEach(function (nama) {
@@ -1808,6 +1911,10 @@ function isiPilihanSuara() {
     ubahSkrip(this.value ? t : pasangTag(t, 'Pencerita', el('vPencerita').value));
   };
   el('vPencerita').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Pencerita', this.value)); };
+  [['vGaya', 'Gaya visual', GAYA], ['vTransisi', 'Transisi', TRANSISI], ['vSubtitle', 'Subtitle', SUBTITLE]].forEach(function (x) {
+    isiOtomatis(el(x[0]), x[2]);
+    el(x[0]).onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, x[1], this.value)); };
+  });
   el('vLogat').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Logat', this.value)); };
 }
 function bisaUlang(r) { return (r.status === 'Selesai' || r.status === 'Gagal') && r.catatan !== 'CONTOH' && r.skrip; }
@@ -2289,6 +2396,302 @@ el('kMundur').onclick = function () { barisKe--; gambarLirik(); };
 el('kUlang').onclick = function () { barisKe = 0; el('kPutar').currentTime = 0; gambarLirik(); };
 el('kPakai').onclick = function () { bukaForm(null, { skrip: el('kSkrip').value }); };
 gambarLirik();
+
+/* ---------- VIDEO: GALERI, PEMUTAR, DAN REVISI ---------- */
+function infoVideo(r) { var i = null; try { i = JSON.parse(r.video_info || 'null'); } catch (e) { i = null; } return i && i.v ? i : null; }
+function menit(d) { d = Math.round(d || 0); return Math.floor(d / 60) + ':' + dua(d % 60); }
+function tautan(teks, url) { var a = buat('a', teks); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+function tautanHd(i) { return /^[A-Za-z0-9_-]{10,}$/.test(i.hd || '') ? 'https://drive.google.com/file/d/' + i.hd + '/view' : ''; }
+function isiOtomatis(s, daftar) { s.add(new Option('Otomatis', '')); daftar.forEach(function (k) { s.add(new Option(k, k)); }); }
+function dariBase64(t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function simpananVideo(nama, ambil, ok, gagal) {        // video yang sudah dibuka disimpan di browser ini, supaya berikutnya langsung diputar
+  var alamat = location.origin + '/_video/' + nama;
+  function unduh() { ambil(function (blob) {
+    ok(blob);
+    if (window.caches) caches.open('video-kartun').then(function (c) { return c.put(alamat, new Response(blob)); }).catch(function () {});
+  }, gagal); }
+  if (!window.caches) return unduh();
+  caches.open('video-kartun').then(function (c) { return c.match(alamat); }).then(function (x) { return x ? x.blob() : null; })
+    .then(function (b) { if (b) ok(b); else unduh(); }, unduh);
+}
+function buangSimpananLama(id, versi) {
+  if (!window.caches) return;
+  caches.open('video-kartun').then(function (c) { return c.keys().then(function (k) { k.forEach(function (x) {
+    var n = decodeURIComponent(x.url).split('/_video/')[1] || '';
+    if (n.indexOf(id + '__') === 0 && n.indexOf(id + '__' + versi + '__') !== 0) c.delete(x);
+  }); }); }).catch(function () {});
+}
+function ambilBagian(r, i, ke, ok, gagal, coba) {
+  panggilSekali('ambilVideo', [r.id, i.v, ke], function (t) { ok(dariBase64(t)); }, function (e, sambungan) {
+    if (sambungan && (coba || 0) < 2) setTimeout(function () { ambilBagian(r, i, ke, ok, gagal, (coba || 0) + 1); }, 1200); else gagal(e);
+  });
+}
+function ambilPotongan(r, i, maju) {
+  return function (ok, gagal) {
+    var isi = [], sudah = 0, berikut = 0, batal = false;
+    function lanjut() {
+      if (batal || berikut >= i.n) return;
+      var ke = berikut++;
+      ambilBagian(r, i, ke, function (b) {
+        if (batal) return;
+        isi[ke] = b; sudah++; maju(sudah / i.n);
+        if (sudah === i.n) ok(new Blob(isi, { type: 'video/mp4' })); else lanjut();
+      }, function (e) { if (!batal) { batal = true; gagal(e); } });
+    }
+    lanjut(); lanjut(); lanjut();
+  };
+}
+var urutSampul = 0;
+function galeri() {
+  var k = el('galeri'), d = S.data.filter(infoVideo).sort(function (a, b) { return infoVideo(b).v - infoVideo(a).v; }), nomor = ++urutSampul, antre = [];
+  k.querySelectorAll('img').forEach(function (g) { URL.revokeObjectURL(g.src); });
+  k.textContent = '';
+  el('gKosong').hidden = d.length > 0;
+  el('gKosong').textContent = S.drive ? 'Belum ada video di Google Drive. Setiap video yang selesai dirender muncul di sini.' : 'Google Drive belum dihubungkan. Di Google Sheets buka menu Konten Kartun, lalu 4. Hubungkan Google Drive.';
+  d.forEach(function (r) {
+    var i = infoVideo(r), c = buat('div', null, 'kartuVideo'), b = tombol('', '', function () { tonton(r); }), t = buat('div'), u = tautanHd(i);
+    b.setAttribute('aria-label', 'Tonton ' + r.judul);
+    t.append(buat('b', r.judul), buat('span', menit(i.d) + ', ' + r.status, 'redup'));
+    t.append(u ? tautan('Buka video HD di Drive', u) : buat('span', 'Video HD belum masuk Drive', 'redup'));
+    c.append(b, t); k.append(c);
+    antre.push(function (lanjut) {
+      simpananVideo(r.id + '__' + i.v + '__sampul', function (ok, gagal) { ambilBagian(r, i, 'sampul', function (x) { ok(new Blob([x], { type: 'image/jpeg' })); }, gagal); }, function (x) {
+        if (nomor === urutSampul) { var g = buat('img'); g.alt = ''; g.src = URL.createObjectURL(x); b.append(g); }
+        lanjut();
+      }, lanjut);
+    });
+  });
+  function jalan() { if (nomor === urutSampul && antre.length) antre.shift()(jalan); }
+  jalan(); jalan();
+}
+
+var revisi = null;
+function tonton(r) {
+  var i = infoVideo(r), v = el('pemutar'), u;
+  if (!i) return;
+  lepasVideo();
+  revisi = { r: r, i: i, awal: r.skrip, teks: r.skrip, nomor: Date.now(), gambar: 0 };
+  var ini = revisi, h = bacaSkrip(r.skrip);
+  el('jdTonton').textContent = r.judul;
+  el('ketTonton').textContent = r.id + ', ' + menit(i.d) + ', dirender ' + cantik(i.w);
+  document.querySelector('.ruangTonton').classList.toggle('datar', h.format === '16:9');
+  pesan('pesanTonton', '');
+  var a = el('aksiVideo'); a.textContent = '';
+  if ((u = tautanHd(i))) a.append(tautan('Buka atau unduh video HD di Drive', u)); else a.append(buat('span', 'Video HD masih menunggu diunggah ke Drive.', 'redup'));
+  yakinTutup = false; el('tutupTonton').textContent = 'Tutup';
+  gambarRevisi();
+  el('tontonDlg').showModal();
+  if (!i.n) { el('muatVideo').textContent = 'Pratinjau belum ada. Buka video HD di Drive.'; return; }
+  el('muatVideo').textContent = 'Memuat video...';
+  simpananVideo(r.id + '__' + i.v + '__video', ambilPotongan(r, i, function (p) { if (revisi === ini) el('muatVideo').textContent = 'Memuat video ' + Math.round(p * 100) + '%'; }), function (blob) {
+    if (revisi !== ini) return;
+    ini.url = URL.createObjectURL(blob);
+    v.src = ini.url;
+    el('muatVideo').textContent = '';
+    buangSimpananLama(r.id, i.v);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }, function (e) { if (revisi === ini) { el('muatVideo').textContent = ''; pesan('pesanTonton', e, true); } });
+}
+function lepasVideo() {
+  var v = el('pemutar');
+  v.pause(); v.removeAttribute('src'); v.load();
+  if (revisi && revisi.url) URL.revokeObjectURL(revisi.url);
+  revisi = null;
+}
+/* Skrip dipecah menjadi blok adegan. Baris tag di tiap blok dibiarkan; yang diedit hanya kalimatnya. */
+function pecahAdegan(teks) {
+  return String(teks).replace(/\r\n?/g, '\n').split(/(?=\[\s*adegan)/i).map(function (b) {
+    var tagnya = [], isi = [];
+    b.split('\n').forEach(function (x) { if (/^\s*(\[[^\]]*\]\s*)+$/.test(x) && !/^\s*\[\s*\d/.test(x)) tagnya.push(x.trim()); else isi.push(x); });
+    isi = isi.join('\n').trim();
+    return { asli: b, tag: tagnya, isi: isi, bicara: /[0-9A-Za-z\u00C0-\uFFFF]/.test(kalimatUcap(isi)) };
+  });
+}
+function gantiIsi(teks, ke, isi) {
+  var n = -1;
+  return pecahAdegan(teks).map(function (b) {
+    if (!b.bicara || ++n !== ke) return b.asli;
+    return b.tag.concat(isi.trim() ? [isi.trim()] : []).join('\n') + '\n\n';
+  }).join('').trim();
+}
+function musikAdegan(teks, ke, nilai) {        // semua adegan ditulis musiknya, supaya yang lain tidak ikut berubah
+  var h = bacaSkrip(teks), n = -1;
+  return pecahAdegan(teks).map(function (b) {
+    if (!b.bicara) return b.asli.replace(/\[\s*musik\s*:[^\]]*\][ \t]*\n?/gi, '');
+    n++;
+    var t = b.tag.map(function (x) { return x.replace(/\[\s*musik\s*:[^\]]*\]/gi, '').trim(); }).filter(Boolean), di = t.length && /^\[\s*adegan/i.test(t[0]) ? 1 : t.length;
+    t.splice(di, 0, '[Musik: ' + (n === ke ? nilai : h.adegan[n].musik) + ']');
+    return t.concat([b.isi]).join('\n') + '\n\n';
+  }).join('').trim();
+}
+function gambarRevisi() {
+  var r = revisi.r, h = bacaSkrip(revisi.teks), k = el('rAdegan'), cocok = revisi.i.a && revisi.i.a.length === h.adegan.length, blok = pecahAdegan(revisi.teks).filter(function (b) { return b.bicara; }), urut = 0;
+  k.textContent = '';
+  pilihNilai(el('rPencerita'), h.pencerita);
+  [['rGaya', 'gaya visual'], ['rTransisi', 'transisi'], ['rSubtitle', 'subtitle'], ['rMusik', 'volume musik'], ['rEfek', 'volume efek']].forEach(function (x) { pilihNilai(el(x[0]), tag(revisi.teks, x[1]).toLowerCase()); });
+  if (h.bentuk === 'lagu') k.append(buat('p', 'Lirik lagu diubah lewat tombol Buka skrip lengkap.', 'redup'));
+  else if (blok.length === h.adegan.length) h.adegan.forEach(function (x, n) {
+    var d = buat('div', null, 'adeganR'), a = buat('div', null, 'kepalaA'), t = buat('textarea'), m = buat('select'), nama = x.gambar ? 'Pembuka' : 'Adegan ' + (++urut), ke = urut;
+    d.dataset.ke = n;
+    a.append(buat('b', nama));
+    if (cocok) { var lihat = tombol('Putar dari ' + menit(revisi.i.a[n]), '', function () { var v = el('pemutar'); v.currentTime = revisi.i.a[n]; v.play().catch(function () {}); }); a.append(lihat); }
+    m.setAttribute('aria-label', 'Musik ' + nama);
+    MUSIK.forEach(function (y) { m.add(new Option('Musik ' + y, y)); });
+    pilihNilai(m, x.musik);
+    m.onchange = function () { revisi.teks = musikAdegan(revisi.teks, n, m.value); cekRevisi(); };
+    a.append(m);
+    if (!x.gambar && S.drive) a.append(tombol('Ganti gambar', '', function () { gantiGambar(r, ke, this); }));
+    t.value = blok[n].isi; t.rows = Math.min(9, Math.max(3, Math.ceil(blok[n].isi.length / 62) + 1));
+    t.setAttribute('aria-label', 'Kalimat ' + nama);
+    t.oninput = function () {
+      if (!t.value.trim()) { el('ketRevisi').textContent = nama + ' tidak boleh kosong.'; el('rRender').disabled = el('rSimpan').disabled = true; return; }
+      revisi.teks = gantiIsi(revisi.teks, n, t.value.replace(/\[\s*adegan[^\]]*\]/gi, '')); cekRevisi();
+    };
+    d.append(a, t); k.append(d);
+  });
+  cekRevisi();
+}
+function cekRevisi() {
+  var r = revisi.r, h = bacaSkrip(revisi.teks), l = bacaSkrip(revisi.awal), berubah = revisi.teks !== revisi.awal, tayang = r.status === 'Tayang', antre = r.status === 'Antre';
+  var suara = kalimatUcap(revisi.teks) !== kalimatUcap(revisi.awal) || h.pencerita !== l.pencerita;
+  el('rSimpan').disabled = !berubah || !!h.masalah.length;
+  el('rRender').disabled = !!h.masalah.length || tayang || antre;
+  el('ketRevisi').textContent = h.masalah.length ? h.masalah[0] : tayang ? 'Video ini sudah tayang, jadi tidak bisa dirender ulang dari sini. Buka skrip lengkap, lalu klik Duplikat.' :
+    antre ? 'Video ini sedang menunggu render.' : !berubah && !revisi.gambar ? 'Ubah kalimat, suara, atau musiknya, lalu render ulang.' :
+    suara ? 'Kalimat atau suaranya berubah, jadi suara direkam ulang dan memakai kuota Gemini.' : 'Suara lama dipakai lagi, jadi tidak memakai kuota Gemini.';
+  yakinTutup = false; el('tutupTonton').textContent = 'Tutup';
+}
+function gantiGambar(r, ke, b) {
+  var i = buat('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,image/webp,video/mp4,video/quicktime';
+  i.onchange = function () {
+    var f = i.files[0], ini = revisi;
+    if (!f) return;
+    var akhiran = (/\.(jpe?g|png|webp|mp4|mov)$/i.exec(f.name) || [''])[0].toLowerCase();
+    if (!akhiran) { pesan('pesanTonton', 'Pakai gambar JPG, PNG, atau WEBP, atau klip MP4.', true); return; }
+    b.disabled = true; b.textContent = 'Mengunggah...';
+    unggahSatu('Gambar', f, r.id + '_' + ke + akhiran, function () {
+      b.disabled = false; b.textContent = 'Gambar baru siap';
+      if (revisi === ini) { ini.gambar++; pesan('pesanTonton', ''); cekRevisi(); }
+    }, function (e) { b.disabled = false; b.textContent = 'Ganti gambar'; pesan('pesanTonton', e, true); });
+  };
+  i.click();
+}
+function simpanRevisi(render) {
+  var ini = revisi, teks = ini.teks, b = el(render ? 'rRender' : 'rSimpan'), asli = b.textContent;
+  el('rSimpan').disabled = el('rRender').disabled = true; b.textContent = 'Menyimpan...';
+  panggil('revisiKonten', [ini.r.id, teks, render], function (h) {
+    b.textContent = asli;
+    terima(h);
+    if (revisi !== ini) return;
+    if (render) {
+      el('tontonDlg').close(); lepasVideo();
+      cepatSampai = Date.now() + 600000; jadwalkanProgres();
+      pesan('pesan', 'Revisi masuk antrean. MacBook memulainya sendiri paling lama 5 menit lagi, selama n8n menyala. Mau sekarang? Klik Render sekarang.');
+    } else { ini.awal = teks; ini.r = S.semua.filter(function (x) { return x.id === ini.r.id; })[0] || ini.r; gambarRevisi(); el('ketRevisi').textContent = 'Revisi tersimpan. Videonya baru berubah setelah dirender ulang.'; }
+  }, function (e) { b.textContent = asli; if (revisi === ini) { cekRevisi(); pesan('pesanTonton', e, true); } });
+}
+var yakinTutup = false;
+function tutupTonton() {
+  if (revisi && revisi.teks !== revisi.awal && !yakinTutup) { yakinTutup = true; el('tutupTonton').textContent = 'Buang revisi dan tutup'; return; }
+  el('tontonDlg').close(); lepasVideo();
+}
+el('tutupTonton').onclick = tutupTonton;
+el('tontonDlg').addEventListener('cancel', function (e) { e.preventDefault(); tutupTonton(); });
+el('fTonton').onsubmit = function (e) { e.preventDefault(); };
+el('rSimpan').onclick = function () { simpanRevisi(false); };
+el('rRender').onclick = function () { simpanRevisi(true); };
+el('rSkrip').onclick = function () {
+  var r = revisi.r, teks = revisi.teks;
+  el('tontonDlg').close(); lepasVideo();
+  bukaForm(r); if (teks !== r.skrip) ubahSkrip(teks);
+};
+el('pemutar').ontimeupdate = function () {
+  if (!revisi || !revisi.i.a) return;
+  var t = this.currentTime + 0.05, ke = -1;
+  revisi.i.a.forEach(function (x, n) { if (x <= t) ke = n; });
+  document.querySelectorAll('.adeganR').forEach(function (d) { d.classList.toggle('kini', Number(d.dataset.ke) === ke); });
+};
+[['rGaya', 'Gaya visual', GAYA], ['rTransisi', 'Transisi', TRANSISI], ['rSubtitle', 'Subtitle', SUBTITLE], ['rMusik', 'Volume musik', VOLUME], ['rEfek', 'Volume efek', VOLUME]].forEach(function (x) {
+  isiOtomatis(el(x[0]), x[2]);
+  el(x[0]).onchange = function () { revisi.teks = pasangTag(revisi.teks, x[1], this.value).trim(); cekRevisi(); };
+});
+el('rPencerita').onchange = function () { revisi.teks = pasangTag(revisi.teks, 'Pencerita', this.value).trim(); cekRevisi(); };
+
+/* ---------- PUSTAKA BAHAN ---------- */
+var KET_BAHAN = { Musik: 'MP3, WAV, atau M4A. Nama filenya menjadi nama musiknya: "malam jumat.mp3" dipakai dengan [Musik: malam jumat].',
+  Efek: 'MP3, WAV, atau M4A. "kucing.mp3" dipakai dengan [Efek: kucing] atau {kucing} di tengah kalimat.',
+  Gambar: 'JPG, PNG, WEBP, atau klip MP4. Namanya harus ID konten dan nomor adegan, misalnya kartun_002_1.jpg.',
+  Suara: 'Rekaman suara Anda sendiri untuk satu cerita. Namanya harus ID konten, misalnya kartun_002.m4a. Bacakan semua kalimatnya sesuai skrip. Untuk karakter suara baru, pakai formulir di bawah.',
+  Lagu: 'MP3, WAV, atau M4A untuk konten lagu, dipakai dengan [Lagu: nama file].' };
+var suaraBawaan = Object.keys(SUARA), musikBawaan = MUSIK.slice(), bunyiBawaan = BUNYI.slice();
+function gabungPustaka(h) {
+  var p = h.pustaka || [], kini = el('rPencerita').value;
+  Object.keys(SUARA).forEach(function (k) { if (suaraBawaan.indexOf(k) < 0) delete SUARA[k]; });
+  MUSIK = musikBawaan.slice(); BUNYI = bunyiBawaan.slice();
+  p.forEach(function (b) {
+    if (b[0] === 'suara') SUARA[b[1]] = b[2] || 'suara buatan sendiri';
+    if (b[0] === 'musik' && MUSIK.indexOf(b[1]) < 0) MUSIK.splice(MUSIK.length - 1, 0, b[1]);
+    if (b[0] === 'efek' && BUNYI.indexOf(b[1]) < 0) BUNYI.push(b[1]);
+  });
+  ['vPencerita', 'pPencerita', 'rPencerita'].forEach(function (x) {
+    var s = el(x), v = s.value;
+    s.textContent = '';
+    Object.keys(SUARA).forEach(function (k) { s.add(new Option(k + ': ' + SUARA[k], k)); });
+    if (v) pilihNilai(s, v);
+  });
+}
+function pustaka() {
+  var isi = el('bIsi'), p = S.pustaka || [], t = el('bTautan'), j = el('bJenis').value;
+  el('belumDrive').hidden = !!S.drive; el('isiPustaka').hidden = !S.drive;
+  isi.textContent = t.textContent = '';
+  if (S.drive) t.append(tautan('Buka folder ' + j + ' di Drive', S.drive[j]), tautan('Buka semua bahan', S.drive.bahan));
+  el('bKet').textContent = KET_BAHAN[j];
+  var nama = { suara: 'Suara buatan sendiri', rekaman: 'Rekaman sendiri', musik: 'Musik', efek: 'Efek bunyi', lagu: 'Lagu', salah: 'Perlu diperbaiki' };
+  ['salah', 'suara', 'rekaman', 'musik', 'efek', 'lagu'].forEach(function (k) {
+    var d = p.filter(function (b) { return b[0] === k; }).map(function (b) { return b[1]; });
+    if (d.length) barisTabel(isi, [[nama[k] + ' (' + d.length + ')', 'konten'], [d.join(', '), 'artinya' + (k === 'salah' ? ' turun' : '')]]);
+  });
+  if (!isi.children.length) barisTabel(isi, [['Belum ada laporan', 'konten'], ['Daftar ini terisi setelah n8n di MacBook berjalan sekali.', 'artinya']]);
+}
+function unggahSatu(jenis, f, nama, ok, gagal) {
+  if (f.size > 20e6) { gagal(nama + ' lebih dari 20 MB. Taruh langsung di folder Google Drive.'); return; }
+  var b = new FileReader();
+  b.onerror = function () { gagal(nama + ' tidak bisa dibaca.'); };
+  b.onload = function () { panggil('unggahBahan', [jenis, nama, String(b.result).split(',')[1] || ''], ok, gagal); };
+  b.readAsDataURL(f);
+}
+Object.keys(KET_BAHAN).forEach(function (k) { el('bJenis').add(new Option(k, k)); });
+el('bJenis').onchange = pustaka;
+el('bKirim').onclick = function () {
+  var f = Array.prototype.slice.call(el('bFile').files), jenis = el('bJenis').value, u = el('bLapor'), tb = this;
+  u.textContent = '';
+  if (!f.length) { u.append(buat('li', 'Pilih filenya dulu.', 'awas')); return; }
+  tb.disabled = true;
+  (function lanjut() {
+    var x = f.shift();
+    if (!x) { tb.disabled = false; el('bFile').value = ''; return; }
+    var li = buat('li', x.name + ': mengunggah...'); u.append(li);
+    unggahSatu(jenis, x, x.name, function () { li.textContent = x.name + ': masuk Google Drive, disalin ke MacBook paling lama 5 menit lagi.'; li.className = 'baik'; lanjut(); },
+      function (e) { li.textContent = e; li.className = 'salah'; lanjut(); });
+  })();
+};
+Object.keys(SUARA_DASAR).forEach(function (k) {
+  var g = document.createElement('optgroup'); g.label = k;
+  Object.keys(SUARA_DASAR[k]).forEach(function (x) { g.append(new Option(x + ', ' + SUARA_DASAR[k][x], x)); });
+  el('fSuara').elements.dasar.append(g);
+});
+el('fSuara').onsubmit = function (ev) {
+  ev.preventDefault();
+  var d = {}, b = el('sSimpan');
+  new FormData(this).forEach(function (v, k) { d[k] = v; });
+  d.nama = d.nama.toLowerCase().trim();
+  if (suaraBawaan.indexOf(d.nama) >= 0) { pesan('pesan', 'Nama "' + d.nama + '" sudah dipakai suara bawaan. Pakai nama lain.', true); keAtas(); return; }
+  b.disabled = true;
+  panggil('simpanSuara', [d], function () {
+    b.disabled = false; el('fSuara').reset(); keAtas();
+    pesan('pesan', 'Suara "' + d.nama + '" tersimpan. Muncul di pilihan pencerita setelah disalin ke MacBook, paling lama 5 menit lagi.');
+  }, function (e) { b.disabled = false; pesan('pesan', e, true); keAtas(); });
+};
 
 /* menjaga data: status internet, draf yang belum disimpan, dan pembaruan saat tab dibuka lagi */
 function jaringan() { el('putus').hidden = navigator.onLine !== false; }
