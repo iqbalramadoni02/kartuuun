@@ -207,6 +207,8 @@
   dialog::backdrop { background:rgba(20,29,49,.55); }
   dialog form { padding:24px; } dialog h2 { margin-bottom:16px; }
 
+  .saringVideo { display:inline-block; margin-bottom:16px; } .saringVideo select { min-width:190px; }
+  .unggahan { border-bottom:1px solid var(--garis); padding-bottom:16px; margin-bottom:18px; } .unggahan p { white-space:pre-line; overflow-wrap:anywhere; } .unggahan .aksi { margin:12px 0; display:flex; flex-wrap:wrap; gap:8px; } #uCaption { max-height:190px; overflow:auto; }
   .galeri { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px; }
   .kartuVideo { background:var(--kartu); border:1px solid var(--garis); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
   .kartuVideo > button { border:0; border-radius:0; padding:0; box-shadow:none; background:var(--meja); aspect-ratio:9/13; position:relative; overflow:hidden; display:block; width:100%; }
@@ -471,6 +473,7 @@
     </section>
 
     <section data-hal="video">
+      <label class="saringVideo">Tampilkan <select id="gSaring"><option value="siap">Siap diunggah</option><option value="tayang">Sudah tayang</option><option value="">Semua video</option></select></label>
       <div class="galeri" id="galeri"></div>
       <p class="kosong" id="gKosong" hidden></p>
     </section>
@@ -554,6 +557,7 @@
           <label class="p2">Jenis cerita <select id="vJenis"></select></label>
           <label class="p2">Pencerita <select id="vPencerita"></select></label>
           <label class="p2">Logat <select id="vLogat"></select></label>
+          <label class="p6">Varian video <select id="vVarian"></select></label>
           <label class="p2">Gaya visual <select id="vGaya"></select></label>
           <label class="p2">Transisi <select id="vTransisi"></select></label>
           <label class="p2">Subtitle <select id="vSubtitle"></select></label>
@@ -614,8 +618,13 @@
         <div class="aksi" id="aksiVideo"></div>
       </div>
       <div class="revisi" id="kotakRevisi">
+        <h3 id="jdUnggah">Siap diunggah</h3>
+        <div class="unggahan"><p id="uCaption"></p><div class="aksi" id="aksiUnggah"></div><p class="redup" id="uCatatan"></p></div>
+        <p id="ketSumber" hidden>Video ini dirakit khusus di folder MacBook, jadi kalimat dan suaranya tidak direvisi dari sini.</p>
+        <div id="isiRevisi">
         <h3>Revisi</h3>
         <div class="isian">
+          <label class="p6">Varian video <select id="rVarian"></select></label>
           <label class="p6">Pencerita <select id="rPencerita"></select></label>
           <label class="p3">Gaya visual <select id="rGaya"></select></label>
           <label class="p3">Transisi <select id="rTransisi"></select></label>
@@ -624,6 +633,7 @@
           <label class="p2">Volume efek <select id="rEfek"></select></label>
         </div>
         <div id="rAdegan"></div>
+        </div>
       </div>
     </div>
     <div class="kakiTonton"><p class="redup" id="ketRevisi" aria-live="polite"></p>
@@ -1043,8 +1053,9 @@ function solusi(r) {                   // hasil: { sebab, langkah[], ganti: [lam
   else if ((m = /Efek '([^']+)' tidak ada/.exec(t))) salahNama('Efek', m[1], BUNYI);
   else if ((m = /Jenis cerita '([^']+)' tidak dikenal/.exec(t))) salahNama('Jenis cerita', m[1], Object.keys(JENIS));
   else if ((m = /Jenis konten '([^']+)' tidak dikenal/.exec(t))) salahNama('Bentuk konten', m[1], JENIS_KONTEN);
-  else if ((m = /Gerak '([^']+)' tidak ada/.exec(t))) salahNama('Gerak', m[1], ['hujan', 'kabut', 'bara', 'tanpa']);
+  else if ((m = /Gerak '([^']+)' tidak ada/.exec(t))) salahNama('Gerak', m[1], ['hujan', 'kabut', 'bara', 'debu', 'tanpa']);
   else if ((m = /Potongan '([^']+)' tidak dikenal/.exec(t))) salahNama('Potongan', m[1], ['cepat', 'sedang', 'tenang']);
+  else if ((m = /Varian '([^']+)' tidak dikenal/.exec(t))) salahNama('Varian', m[1], ['halimah', 'dongeng', 'sinema', 'biasa']);
   else if ((m = /Gaya visual '([^']+)' tidak dikenal/.exec(t))) salahNama('Gaya visual', m[1], GAYA);
   else if ((m = /Transisi '([^']+)' tidak dikenal/.exec(t))) salahNama('Transisi', m[1], TRANSISI);
   else if ((m = /Subtitle '([^']+)' tidak dikenal/.exec(t))) salahNama('Subtitle', m[1], SUBTITLE);
@@ -1662,9 +1673,10 @@ function atributSkrip(teks) {
 }
 
 var LOGO_CADANGAN = 'data:image/png;base64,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';
-var GAYA = ['sinematik', 'horor', 'hangat', 'cerah', 'film tua', 'hitam putih', 'polos'];
+var VARIAN = [['', 'Otomatis, mengikuti jenis cerita'], ['halimah', 'Halimah: tokoh berkedip dan bicara, kabut, subtitle merah'], ['dongeng', 'Dongeng: tokoh hidup, warna hangat, debu cahaya'], ['sinema', 'Sinema: tokoh hidup, warna film, potongan cepat'], ['biasa', 'Biasa: gambar diperbesar pelan']];
+var GAYA = ['sinematik', 'horor', 'malam', 'hangat', 'cerah', 'film tua', 'hitam putih', 'polos'];
 var TRANSISI = ['pudar', 'gelap', 'kilat', 'geser', 'lingkaran', 'kabur', 'zoom', 'potong'];
-var SUBTITLE = ['karaoke', 'klasik', 'kotak', 'mati'];
+var SUBTITLE = ['karaoke', 'merah', 'klasik', 'kotak', 'mati'];
 var VOLUME = ['mati', 'pelan', 'sedang', 'keras'];
 var SUARA_DASAR = { 'Wanita': { Gacrux: 'matang', Achernar: 'lembut', Vindemiatrix: 'halus', Sulafat: 'hangat', Kore: 'tegas', Despina: 'mulus', Autonoe: 'terang', Erinome: 'jernih', Laomedeia: 'ceria', Leda: 'muda', Aoede: 'ringan', Callirrhoe: 'santai', Pulcherrima: 'lugas', Zephyr: 'cerah' },
   'Pria': { Algenib: 'serak', Algieba: 'dalam dan mulus', Charon: 'jelas', Enceladus: 'berdesah', Iapetus: 'jernih', Orus: 'tegas', Alnilam: 'mantap', Rasalgethi: 'informatif', Sadaltager: 'berwibawa', Schedar: 'datar', Umbriel: 'santai', Achird: 'ramah', Zubenelgenubi: 'sehari-hari', Puck: 'riang', Fenrir: 'bersemangat', Sadachbia: 'lincah' } };
@@ -1686,7 +1698,7 @@ function bacaSkrip(teks) {
   teks = String(teks || '').replace(/\r\n?/g, '\n');
   var h = { masalah: [], awas: [], adegan: [], tokoh: [] }, jenis = tag(teks, 'cerita').toLowerCase(), bentuk = tag(teks, 'jenis').toLowerCase() || 'cerita',
     bawaan = JENIS[jenis] || { iklan: ['pembawa iklan', 'gembira'], drama: ['kakak', 'haru'], pembelajaran: ['guru', 'kampung'], lagu: ['kakak', 'tanpa'] }[bentuk] || ['nenek', 'kampung'];
-  h.bentuk = bentuk;
+  h.bentuk = bentuk; h.sumber = tag(teks, 'sumber');
   h.format = tag(teks, 'format') || '9:16';
   if (JENIS_KONTEN.indexOf(bentuk) < 0) h.masalah.push('Bentuk konten "' + bentuk + '" tidak dikenal.');
   if (h.format !== '9:16' && h.format !== '16:9') h.masalah.push('Format harus 9:16 atau 16:9.');
@@ -1741,6 +1753,7 @@ function bacaSkrip(teks) {
 }
 function namaGambar(id, n) { return n > 1 ? id + '_1.jpg sampai ' + id + '_' + n + '.jpg' : id + '_1.jpg'; }
 function barisLapor(h, id) {
+  if (h.sumber) return h.masalah.map(function (x) { return ['Harus diperbaiki: ' + x, 'salah']; }).concat([['Dirakit ulang dari folder ' + h.sumber.split('/')[0] + ' di MacBook. Suara dan gambarnya memakai yang sudah ada di sana.', '']]);
   var b = h.masalah.map(function (x) { return ['Harus diperbaiki: ' + x, 'salah']; }).concat(h.awas.map(function (x) { return [x, 'awas']; }));
   b.push(['Bentuk: ' + h.bentuk + ', ukuran ' + h.format + '.', '']);
   if (h.bentuk === 'lagu') b.push(['Lagu yang harus ada di folder lagu: ' + (h.lagu || '?') + '.mp3', '']);
@@ -1854,7 +1867,7 @@ function suasana() {
   var teks = kotakSkrip().value, h = bacaSkrip(teks);
   pilihNilai(el('vBentuk'), h.bentuk); pilihNilai(el('vFormat'), h.format);
   pilihNilai(el('vJenis'), h.jenis); pilihNilai(el('vPencerita'), h.pencerita); pilihNilai(el('vLogat'), h.logat);
-  pilihNilai(el('vGaya'), tag(teks, 'gaya visual').toLowerCase()); pilihNilai(el('vTransisi'), tag(teks, 'transisi').toLowerCase()); pilihNilai(el('vSubtitle'), tag(teks, 'subtitle').toLowerCase());
+  pilihNilai(el('vVarian'), tag(teks, 'varian').toLowerCase()); pilihNilai(el('vGaya'), tag(teks, 'gaya visual').toLowerCase()); pilihNilai(el('vTransisi'), tag(teks, 'transisi').toLowerCase()); pilihNilai(el('vSubtitle'), tag(teks, 'subtitle').toLowerCase());
   var t = el('vTokoh'), a = el('vAdegan');
   t.textContent = a.textContent = '';
   h.tokoh.forEach(function (nama) {
@@ -1911,6 +1924,8 @@ function isiPilihanSuara() {
     ubahSkrip(this.value ? t : pasangTag(t, 'Pencerita', el('vPencerita').value));
   };
   el('vPencerita').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Pencerita', this.value)); };
+  VARIAN.forEach(function (x) { el('vVarian').add(new Option(x[1], x[0])); el('rVarian').add(new Option(x[1], x[0])); });
+  el('vVarian').onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, 'Varian', this.value)); };
   [['vGaya', 'Gaya visual', GAYA], ['vTransisi', 'Transisi', TRANSISI], ['vSubtitle', 'Subtitle', SUBTITLE]].forEach(function (x) {
     isiOtomatis(el(x[0]), x[2]);
     el(x[0]).onchange = function () { ubahSkrip(pasangTag(kotakSkrip().value, x[1], this.value)); };
@@ -2443,15 +2458,15 @@ function ambilPotongan(r, i, maju) {
 }
 var urutSampul = 0;
 function galeri() {
-  var k = el('galeri'), d = S.data.filter(infoVideo).sort(function (a, b) { return infoVideo(b).v - infoVideo(a).v; }), nomor = ++urutSampul, antre = [];
+  var k = el('galeri'), saring = el('gSaring').value, ada = S.data.filter(infoVideo), d = ada.filter(function (r) { return !saring || (r.status === 'Tayang' || Number(r.views) > 0) === (saring === 'tayang'); }).sort(function (a, b) { return saring === 'siap' ? String(a.jadwal || '').localeCompare(String(b.jadwal || '')) || a.judul.localeCompare(b.judul) : infoVideo(b).v - infoVideo(a).v; }), nomor = ++urutSampul, antre = [];
   k.querySelectorAll('img').forEach(function (g) { URL.revokeObjectURL(g.src); });
   k.textContent = '';
   el('gKosong').hidden = d.length > 0;
-  el('gKosong').textContent = S.drive ? 'Belum ada video di Google Drive. Setiap video yang selesai dirender muncul di sini.' : 'Google Drive belum dihubungkan. Di Google Sheets buka menu Konten Kartun, lalu 4. Hubungkan Google Drive.';
+  el('gKosong').textContent = ada.length ? (saring === 'tayang' ? 'Belum ada video yang ditandai sudah tayang.' : 'Semua video sudah tayang.') : S.drive ? 'Belum ada video di Google Drive. Setiap video yang selesai dirender muncul di sini.' : 'Google Drive belum dihubungkan. Di Google Sheets buka menu Konten Kartun, lalu 4. Hubungkan Google Drive.';
   d.forEach(function (r) {
     var i = infoVideo(r), c = buat('div', null, 'kartuVideo'), b = tombol('', '', function () { tonton(r); }), t = buat('div'), u = tautanHd(i);
     b.setAttribute('aria-label', 'Tonton ' + r.judul);
-    t.append(buat('b', r.judul), buat('span', menit(i.d) + ', ' + r.status, 'redup'));
+    t.append(buat('b', r.judul), buat('span', menit(i.d) + ', ' + (r.status === 'Tayang' || Number(r.views) > 0 ? 'sudah tayang' : r.jadwal ? 'jadwal ' + cantik(r.jadwal) : 'belum dijadwalkan'), 'redup'));
     t.append(u ? tautan('Buka video HD di Drive', u) : buat('span', 'Video HD belum masuk Drive', 'redup'));
     c.append(b, t); k.append(c);
     antre.push(function (lanjut) {
@@ -2479,7 +2494,9 @@ function tonton(r) {
   var a = el('aksiVideo'); a.textContent = '';
   if ((u = tautanHd(i))) a.append(tautan('Buka atau unduh video HD di Drive', u)); else a.append(buat('span', 'Video HD masih menunggu diunggah ke Drive.', 'redup'));
   yakinTutup = false; el('tutupTonton').textContent = 'Tutup';
+  teksUnggah(r);
   gambarRevisi();
+  if (h.sumber) el('ketRevisi').textContent = '';
   el('tontonDlg').showModal();
   if (!i.n) { el('muatVideo').textContent = 'Pratinjau belum ada. Buka video HD di Drive.'; return; }
   el('muatVideo').textContent = 'Memuat video...';
@@ -2491,6 +2508,22 @@ function tonton(r) {
     buangSimpananLama(r.id, i.v);
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }, function (e) { if (revisi === ini) { el('muatVideo').textContent = ''; pesan('pesanTonton', e, true); } });
+}
+function teksUnggah(r) {
+  var a = el('aksiUnggah'), kap = [String(r.caption || '').trim(), String(r.hashtag || '').trim()].filter(Boolean).join('\n\n'), cat = String(r.catatan || ''), kom = /^Komentar sematan:\s*(.+)$/m.exec(cat), sumber = tag(r.skrip, 'sumber');
+  el('jdUnggah').textContent = r.status === 'Tayang' ? 'Sudah tayang' : 'Siap diunggah';
+  el('uCaption').textContent = kap || 'Caption belum diisi. Tulis lewat tombol Buka skrip lengkap.';
+  a.textContent = '';
+  if (kap) a.append(tombol('Salin caption', '', function () { salin(kap, this); }));
+  if (kom) a.append(tombol('Salin komentar sematan', '', function () { salin(kom[1], this); }));
+  if (r.status === 'Selesai') a.append(tombol('Tandai sudah tayang', 'utama', function () {
+    var b = this; b.disabled = true;
+    panggil('ubahStatus', [r.id, 'Tayang'], function (h) { terima(h); el('tontonDlg').close(); lepasVideo(); pesan('pesan', r.judul + ' ditandai sudah tayang.'); if (!el('galeri').closest('[data-hal]').hidden) galeri(); },
+      function (e) { b.disabled = false; pesan('pesanTonton', e, true); });
+  }));
+  el('uCatatan').textContent = cat.split('\n').filter(function (x) { return /^(Teks sampul|Sebelum unggah|Komentar sematan):/.test(x); }).join('\n');
+  el('ketSumber').hidden = !sumber; el('isiRevisi').hidden = !!sumber;
+  el('rSimpan').hidden = el('rRender').hidden = !!sumber;
 }
 function lepasVideo() {
   var v = el('pemutar');
@@ -2527,7 +2560,7 @@ function musikAdegan(teks, ke, nilai) {        // semua adegan ditulis musiknya,
 function gambarRevisi() {
   var r = revisi.r, h = bacaSkrip(revisi.teks), k = el('rAdegan'), cocok = revisi.i.a && revisi.i.a.length === h.adegan.length, blok = pecahAdegan(revisi.teks).filter(function (b) { return b.bicara; }), urut = 0;
   k.textContent = '';
-  pilihNilai(el('rPencerita'), h.pencerita);
+  pilihNilai(el('rPencerita'), h.pencerita); pilihNilai(el('rVarian'), tag(revisi.teks, 'varian').toLowerCase());
   [['rGaya', 'gaya visual'], ['rTransisi', 'transisi'], ['rSubtitle', 'subtitle'], ['rMusik', 'volume musik'], ['rEfek', 'volume efek']].forEach(function (x) { pilihNilai(el(x[0]), tag(revisi.teks, x[1]).toLowerCase()); });
   if (h.bentuk === 'lagu') k.append(buat('p', 'Lirik lagu diubah lewat tombol Buka skrip lengkap.', 'redup'));
   else if (blok.length === h.adegan.length) h.adegan.forEach(function (x, n) {
@@ -2600,6 +2633,7 @@ el('tontonDlg').addEventListener('cancel', function (e) { e.preventDefault(); tu
 el('fTonton').onsubmit = function (e) { e.preventDefault(); };
 el('rSimpan').onclick = function () { simpanRevisi(false); };
 el('rRender').onclick = function () { simpanRevisi(true); };
+el('gSaring').onchange = galeri;
 el('rSkrip').onclick = function () {
   var r = revisi.r, teks = revisi.teks;
   el('tontonDlg').close(); lepasVideo();
@@ -2615,6 +2649,7 @@ el('pemutar').ontimeupdate = function () {
   isiOtomatis(el(x[0]), x[2]);
   el(x[0]).onchange = function () { revisi.teks = pasangTag(revisi.teks, x[1], this.value).trim(); cekRevisi(); };
 });
+el('rVarian').onchange = function () { revisi.teks = pasangTag(revisi.teks, 'Varian', this.value).trim(); cekRevisi(); };
 el('rPencerita').onchange = function () { revisi.teks = pasangTag(revisi.teks, 'Pencerita', this.value).trim(); cekRevisi(); };
 
 /* ---------- PUSTAKA BAHAN ---------- */
